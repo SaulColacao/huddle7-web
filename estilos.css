@@ -83,6 +83,23 @@ button, input, textarea { font: inherit; }
 .site-nav { display: flex; gap: 27px; margin-left: auto; font-size: .8rem; color: var(--muted); }
 .site-nav a { padding: 4px 0; transition: color .18s ease; }
 .site-nav a:hover { color: var(--text); }
+.header-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+.header-login:hover { border-color: var(--orange); color: var(--orange); }
+.header-login[aria-current="page"] { border-color: var(--orange); color: var(--orange); }
 .header-cta {
   display: inline-flex;
   align-items: center;
@@ -100,6 +117,7 @@ button, input, textarea { font: inherit; }
 }
 .header-cta:hover { background: var(--orange-bright); }
 .nav-toggle { display: none; }
+.nav-mobile-cta { display: none; }
 
 .hero {
   position: relative;
@@ -535,6 +553,21 @@ section[id] { scroll-margin-top: 82px; }
 .local-facts strong { color: var(--orange); font-family: var(--display); font-size: .83rem; letter-spacing: .02em; }
 .local-facts span { color: var(--text-soft); font-size: .83rem; line-height: 1.45; }
 
+.button-outline-dark { background: transparent; color: var(--dark); border-color: var(--line-light); }
+.button-outline-dark:hover { border-color: var(--orange); color: var(--orange); }
+.access-hero .hero-lede { max-width: 58ch; }
+.access-note { max-width: 58ch; margin: 20px auto 0; color: var(--muted); font-size: .72rem; text-align: center; }
+.access-page { background: var(--paper); }
+.access-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1100px; margin: 44px auto 0; }
+.access-card { padding: 23px 0 25px; border-top: 1px solid var(--line-light); }
+.access-step { display: block; color: var(--orange); font-family: var(--display); font-size: .7rem; font-weight: 700; letter-spacing: .08em; }
+.access-card h3 { margin: 9px 0 0; font-family: var(--display); font-size: 1.45rem; letter-spacing: -.025em; }
+.access-card p { margin: 10px 0 0; color: var(--muted-dark); font-size: .86rem; line-height: 1.6; }
+.access-card strong { color: var(--dark); }
+.access-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 20px; margin-top: 34px; }
+.access-link { color: var(--muted-dark); font-family: var(--display); font-size: .78rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.access-link:hover { color: var(--orange); }
+
 .final-strip { padding: 13px var(--gutter); background: var(--orange); color: var(--orange-ink); text-align: center; font-family: var(--display); font-size: .8rem; letter-spacing: .02em; }
 .site-footer {
   width: 100%;
@@ -573,6 +606,8 @@ section[id] { scroll-margin-top: 82px; }
   .showcase-copy { max-width: 620px; }
   .product-intro-grid, .product-local { grid-template-columns: 1fr; gap: 34px; }
   .detail-grid { grid-template-columns: 1fr; }
+  .header-cta { display: none; }
+  .access-grid { grid-template-columns: 1fr; gap: 0; }
   .product-mock { max-width: 760px; width: 100%; }
   .contact { grid-template-columns: 1fr; }
   .contact-copy { max-width: 620px; }
@@ -609,7 +644,8 @@ section[id] { scroll-margin-top: 82px; }
   .site-nav.is-open { display: flex; }
   .site-nav a { padding: 10px 0; border-bottom: 1px solid var(--line-dark); }
   .site-nav a:last-child { border-bottom: 0; }
-  .header-cta { order: 2; min-height: 36px; padding: 7px 15px; font-size: .72rem; }
+  .header-login { min-height: 36px; padding: 7px 12px; font-size: .72rem; }
+  .nav-mobile-cta { display: block; color: var(--orange); font-family: var(--display); font-weight: 700; }
   .hero { min-height: auto; padding: 78px var(--gutter) 70px; }
   .hero h1 { font-size: clamp(2.8rem, 11vw, 4.5rem); }
   .hero-glow-a { width: 130vw; height: 80vw; top: -10%; left: -50%; }
