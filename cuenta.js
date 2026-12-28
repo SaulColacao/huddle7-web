@@ -138,6 +138,10 @@
     tab.addEventListener('click', () => selectTab(tab.dataset.authTab));
   });
 
+  if (new URLSearchParams(window.location.search).get('modo') === 'crear') {
+    selectTab('signup');
+  }
+
   auth.onAuthStateChange((event, session) => {
     // No hacer llamadas a Supabase dentro del callback de auth.
     setTimeout(() => { void applySession(session, event); }, 0);

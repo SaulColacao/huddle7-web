@@ -33,6 +33,10 @@ Huddle7.
 - `estilos.css`: sistema visual, responsive, secciones claras/oscuras y legales.
 - `producto.html`: página de producto con las secciones Analizar, Preparar, Decidir y
   Local-first; recibe los enlaces de detalle de cada objetivo.
+- `demo.html`: capturas reales de la app con datos de demostración; las imágenes
+  están en `assets/demo/`.
+- `seguridad.html`: controles, permisos y límites de la beta.
+- `novedades.html`: estado del producto, siguiente bloque y cosas en exploración.
 - `entrar.html`: cuenta web real. Permite crear cuenta, iniciar sesión, recuperar
   la contraseña, cerrar sesión, editar nombre/club y cambiar la contraseña. El botón
   de la cabecera lleva aquí.
@@ -43,6 +47,7 @@ Huddle7.
   `npm run website:account` a partir de `.env.local`. Solo usa la clave publicable;
   nunca la service role.
 - `privacidad.html`, `terminos.html`, `eliminar-cuenta.html`: documentos legales.
+- `assets/demo/`: capturas reales de panel, club, temporada y xG.
 - `favicon.svg`: icono.
 - `robots.txt`, `sitemap.xml`: indexación.
 

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://zjdcydnppjeffyryhemg.supabase.co; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050a10">
+  <title>Seguridad y datos · Huddle7</title>
+  <meta name="description" content="Cómo trata Huddle7 los datos del club: local-first, Supabase opcional, permisos por club, cuenta y control.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="interacciones.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="Huddle7, inicio">
+      <span class="brand-mark">H7</span>
+      <span class="brand-word">Huddle7<small>balonmano</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menú</button>
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <a href="index.html#producto">Producto</a>
+      <a href="demo.html">Demo</a>
+      <a href="index.html#objetivos">Objetivos</a>
+      <a href="index.html#modulos">Módulos</a>
+      <a href="index.html#preguntas">Preguntas</a>
+      <a class="nav-mobile-cta" href="index.html#contacto">Pedir acceso</a>
+    </nav>
+    <a class="header-login" href="entrar.html">Iniciar sesión</a>
+    <a class="header-cta" href="index.html#contacto">Pedir acceso</a>
+  </header>
+
+  <main id="contenido">
+    <section class="product-hero access-hero">
+      <p class="eyebrow">Seguridad y datos</p>
+      <h1>Tu club,<br>tus datos.</h1>
+      <p class="hero-lede">Huddle7 está pensado para funcionar en local. La nube es opcional, los permisos viven en el club y tú decides qué se comparte.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="entrar.html?modo=crear#cuenta-web">Crear cuenta</a>
+        <a class="button button-outline" href="privacidad.html">Leer privacidad</a>
+      </div>
+    </section>
+
+    <section class="section light product-block">
+      <div class="product-block-head">
+        <p class="eyebrow">Controles</p>
+        <h2>Seguridad sin humo.</h2>
+        <p>Estos son los controles que ya forman parte de la beta. No prometemos certificaciones que no tenemos.</p>
+      </div>
+      <div class="detail-grid">
+        <article class="detail-card">
+          <span class="detail-kicker">Datos locales</span>
+          <h3>Local-first</h3>
+          <p>La biblioteca del club se guarda en tu ordenador. Puedes trabajar sin conexión y activar Supabase cuando quieras compartir o sincronizar.</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-kicker">Cuenta</span>
+          <h3>Autenticación con Supabase</h3>
+          <p>Las contraseñas las gestiona Supabase Auth. Huddle7 no las guarda. La sesión de la app se apoya en el almacenamiento seguro del sistema; la web usa el almacenamiento local del navegador.</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-kicker">Permisos</span>
+          <h3>RLS y roles de club</h3>
+          <p>Las tablas de club, equipos, partidos, sesiones, evaluaciones y perfiles tienen Row Level Security. Los roles owner, admin y coach limitan lo que cada miembro puede gestionar.</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-kicker">Conexión</span>
+          <h3>Clave publicable, nunca service role</h3>
+          <p>La web y la app usan la clave publicable de Supabase. Las operaciones sensibles pasan por RPC y políticas del servidor; la service role no se incluye en el cliente.</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-kicker">Privacidad</span>
+          <h3>Sin rastreo publicitario</h3>
+          <p>La web no usa cookies de analítica ni de publicidad. No hay píxeles de redes sociales ni venta de datos del club.</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-kicker">Control</span>
+          <h3>Exportar, borrar y preguntar</h3>
+          <p>Puedes exportar una copia de seguridad desde la app, eliminar tu cuenta desde Cuenta y consultar la política de privacidad o escribir a soporte.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dark product-local">
+      <div class="product-local-copy">
+        <p class="eyebrow">Límites y buenas prácticas</p>
+        <h2>Lo que también<br>debes saber.</h2>
+        <p>Huddle7 está en beta. Estas son las recomendaciones para que los datos del club estén mejor protegidos mientras seguimos endureciendo el producto.</p>
+        <a class="button button-light" href="mailto:soporte@huddle7.app">Reportar un problema</a>
+      </div>
+      <ul class="local-facts">
+        <li><strong>Cifrado del disco</strong><span>Huddle7 no cifra por sí mismo los archivos locales en esta beta. Activa BitLocker y protege tu cuenta de Windows.</span></li>
+        <li><strong>Copias de seguridad</strong><span>Exporta copias locales desde la app. No hay copias automáticas en la nube.</span></li>
+        <li><strong>Imágenes de menores</strong><span>El club debe contar con autorización para tratar imágenes de jugadoras, especialmente de menores.</span></li>
+        <li><strong>Sesión web</strong><span>La sesión de la web se guarda en este navegador. Ciérrala en un equipo compartido.</span></li>
+        <li><strong>Roles del club</strong><span>Revisa quién es owner o admin y retira accesos que ya no necesitas.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="final-strip">El final. Aquí empieza tu próxima jugada.</div>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand" href="index.html" aria-label="Huddle7, inicio">
+        <span class="brand-mark">H7</span>
+        <span class="brand-word">Huddle7<small>balonmano</small></span>
+      </a>
+      <p>Gestión y análisis de balonmano para entrenadores y clubes.</p>
+      <a class="footer-mail" href="mailto:soporte@huddle7.app">soporte@huddle7.app</a>
+    </div>
+    <div class="footer-columns">
+      <div>
+        <span class="footer-title">Producto</span>
+        <a href="index.html#producto">Producto</a>
+        <a href="index.html#objetivos">Objetivos</a>
+        <a href="index.html#modulos">Módulos</a>
+      </div>
+      <div>
+        <span class="footer-title">Recursos</span>
+        <a href="index.html#preguntas">Preguntas</a>
+        <a href="demo.html">Demo</a>
+        <a href="seguridad.html">Seguridad</a>
+        <a href="novedades.html">Novedades</a>
+        <a href="index.html#contacto">Acceso</a>
+        <a href="index.html#metricas">Local-first</a>
+      </div>
+      <div>
+        <span class="footer-title">Legal</span>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="terminos.html">Términos</a>
+        <a href="eliminar-cuenta.html">Eliminar cuenta</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Huddle7 · proyecto independiente</span>
+      <span>Windows 10/11 · acceso anticipado</span>
+    </div>
+  </footer>
+</body>
+</html>
