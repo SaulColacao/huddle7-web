@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://huddle7.app/sitemap.xml
