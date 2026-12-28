@@ -2,14 +2,16 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://zjdcydnppjeffyryhemg.supabase.co; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050a10">
   <title>Iniciar sesión · Huddle7</title>
-  <meta name="description" content="Acceso a Huddle7: abre la app para iniciar sesión, crear una cuenta o gestionar tu cuenta.">
+  <meta name="description" content="Inicia sesión o crea tu cuenta de Huddle7 y edita tus ajustes básicos desde la web.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilos.css">
   <script src="interacciones.js" defer></script>
+  <script src="cuenta-supabase.js" defer></script>
+  <script src="cuenta.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -33,44 +35,134 @@
 
   <main id="contenido">
     <section class="product-hero access-hero">
-      <p class="eyebrow">Iniciar sesión</p>
-      <h1>Tu cuenta,<br>en la app.</h1>
-      <p class="hero-lede">La sesión de Huddle7 se abre en Windows. Esta web no guarda contraseñas ni datos de tu club: solo te lleva a la aplicación.</p>
+      <p class="eyebrow">Cuenta Huddle7</p>
+      <h1>Tu cuenta,<br>en Huddle7.</h1>
+      <p class="hero-lede">Entra o crea tu cuenta desde la web. La misma cuenta te sirve para la app de Windows.</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="huddle7://auth/login">Abrir Huddle7</a>
-        <a class="button button-outline" href="index.html#contacto">Pedir acceso</a>
+        <a class="button button-primary" href="#cuenta-web">Iniciar sesión o crear cuenta</a>
+        <a class="button button-outline" href="huddle7://auth/login">Abrir Huddle7</a>
       </div>
-      <p class="access-note">Si la app no se abre, todavía no está instalada en este equipo.</p>
+      <p class="access-note">La cuenta usa Supabase Auth. La web no guarda tu contraseña.</p>
     </section>
 
-    <section class="section light access-page">
-      <div class="section-heading centered">
-        <p class="eyebrow">Cuenta Huddle7</p>
-        <h2>Crear cuenta o entrar.</h2>
-        <p>La autenticación vive en Huddle7 y en Supabase. La web no tiene un formulario de acceso y no almacena tu contraseña.</p>
-      </div>
-      <div class="access-grid">
-        <article class="access-card">
-          <span class="access-step">01</span>
-          <h3>Abre la app</h3>
-          <p>Si ya tienes Huddle7 instalado en Windows, pulsa <strong>Abrir Huddle7</strong>. La aplicación se abrirá en la pantalla de Cuenta.</p>
-        </article>
-        <article class="access-card">
-          <span class="access-step">02</span>
-          <h3>Entra o crea tu cuenta</h3>
-          <p>En Cuenta, usa <strong>Entrar</strong> si ya tienes una cuenta o <strong>Crear cuenta</strong> si es la primera vez. La contraseña se gestiona en Supabase.</p>
-        </article>
-        <article class="access-card">
-          <span class="access-step">03</span>
-          <h3>Gestiona tu cuenta</h3>
-          <p>Desde Cuenta puedes recuperar la contraseña, cerrar sesión o eliminar tu cuenta. La eliminación también se puede solicitar a soporte.</p>
-        </article>
-      </div>
-      <div class="access-links">
-        <a class="button button-primary" href="huddle7://auth/login">Abrir Huddle7</a>
-        <a class="button button-outline-dark" href="index.html#contacto">Pedir acceso</a>
-        <a class="access-link" href="eliminar-cuenta.html">Eliminar cuenta</a>
-        <a class="access-link" href="mailto:soporte@huddle7.app">Soporte</a>
+    <section class="section light access-page" id="cuenta-web">
+      <div class="web-account">
+        <div class="web-account-intro">
+          <p class="eyebrow">Cuenta web</p>
+          <h2>Una cuenta,<br>dos formas de entrar.</h2>
+          <p>Usa esta página para entrar o crear la cuenta. Después puedes abrir la app de Windows con el mismo email y contraseña.</p>
+          <ul class="web-account-points">
+            <li><b>Misma cuenta.</b> Los cambios de nombre, club y contraseña sirven para la web y para la app.</li>
+            <li><b>Sin contraseñas en Huddle7.</b> La autenticación la gestiona Supabase Auth.</li>
+            <li><b>Sesión local.</b> La sesión de esta web se guarda en este navegador para no pedirte el acceso en cada visita.</li>
+          </ul>
+          <div class="web-account-app">
+            <span class="footer-title">¿Prefieres la app?</span>
+            <a class="access-link" href="huddle7://auth/login">Abrir Huddle7</a>
+          </div>
+        </div>
+
+        <div class="web-account-panel">
+          <div id="auth-view">
+            <div class="account-tabs" role="tablist" aria-label="Acceso a Huddle7">
+              <button class="account-tab is-active" type="button" role="tab" id="tab-signin" aria-controls="panel-signin" aria-selected="true" data-auth-tab="signin">Entrar</button>
+              <button class="account-tab" type="button" role="tab" id="tab-signup" aria-controls="panel-signup" aria-selected="false" data-auth-tab="signup">Crear cuenta</button>
+            </div>
+
+            <p class="form-message" id="auth-global-message" role="status" hidden></p>
+
+            <div class="auth-panel" id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
+              <form class="web-form" id="signin-form" novalidate>
+                <label>Email
+                  <input type="email" name="email" autocomplete="email" placeholder="tu@club.com" required>
+                </label>
+                <label>Contraseña
+                  <input type="password" name="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+                </label>
+                <button class="button button-primary" type="submit">Iniciar sesión</button>
+                <button class="text-button" type="button" id="recover-btn">¿Has olvidado tu contraseña?</button>
+                <p class="form-message" data-signin-message role="status" hidden></p>
+              </form>
+            </div>
+
+            <div class="auth-panel" id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+              <form class="web-form" id="signup-form" novalidate>
+                <div class="web-form-row">
+                  <label>Tu nombre
+                    <input type="text" name="full_name" autocomplete="name" placeholder="Nombre y apellido" required>
+                  </label>
+                  <label>Club de la cuenta
+                    <input type="text" name="club_name" autocomplete="organization" placeholder="Solo dato de cuenta">
+                  </label>
+                </div>
+                <label>Email
+                  <input type="email" name="email" autocomplete="email" placeholder="tu@club.com" required>
+                </label>
+                <div class="web-form-row">
+                  <label>Contraseña
+                    <input type="password" name="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                  </label>
+                  <label>Repite la contraseña
+                    <input type="password" name="password_confirm" autocomplete="new-password" placeholder="Otra vez" minlength="8" required>
+                  </label>
+                </div>
+                <label class="check">
+                  <input type="checkbox" name="privacy" required>
+                  <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a> y los <a href="terminos.html">términos</a>.</span>
+                </label>
+                <button class="button button-primary" type="submit">Crear cuenta</button>
+                <p class="form-message" data-signup-message role="status" hidden></p>
+              </form>
+            </div>
+          </div>
+
+          <div id="account-view" hidden>
+            <p class="form-message" id="account-global-message" role="status" hidden></p>
+            <div class="account-head">
+              <div>
+                <p class="eyebrow">Tu cuenta</p>
+                <h2 id="account-name">Tu cuenta</h2>
+                <p class="account-email" id="account-email"></p>
+              </div>
+              <button class="button button-outline-dark" type="button" id="logout-btn">Cerrar sesión</button>
+            </div>
+
+            <form class="web-form" id="profile-form" novalidate>
+              <h3>Ajustes básicos</h3>
+              <label>Nombre
+                <input type="text" name="full_name" autocomplete="name" required>
+              </label>
+              <label>Club de la cuenta
+                <input type="text" name="club_name" autocomplete="organization">
+              </label>
+              <label>Email (solo lectura)
+                <input type="email" name="email" autocomplete="email" readonly>
+              </label>
+              <button class="button button-primary" type="submit">Guardar cambios</button>
+              <p class="form-message" data-profile-message role="status" hidden></p>
+            </form>
+
+            <form class="web-form" id="password-form" novalidate>
+              <h3>Cambiar contraseña</h3>
+              <div class="web-form-row">
+                <label>Nueva contraseña
+                  <input type="password" name="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                </label>
+                <label>Repite la contraseña
+                  <input type="password" name="password_confirm" autocomplete="new-password" placeholder="Otra vez" minlength="8" required>
+                </label>
+              </div>
+              <button class="button button-secondary" type="submit">Cambiar contraseña</button>
+              <p class="form-message" data-password-message role="status" hidden></p>
+            </form>
+
+            <div class="account-links">
+              <a class="access-link" href="huddle7://auth/login">Abrir Huddle7</a>
+              <a class="access-link" href="eliminar-cuenta.html">Eliminar cuenta</a>
+              <a class="access-link" href="mailto:soporte@huddle7.app">Soporte</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>

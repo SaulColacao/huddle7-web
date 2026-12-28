@@ -2,9 +2,9 @@
 
 # Web de Huddle7
 
-Landing estática, sin dependencias, sin fuentes externas y sin analítica. Se puede
-abrir en local y publicar más adelante en GitHub Pages o Cloudflare Pages sin
-cambiar los enlaces.
+Landing estática, sin fuentes externas y sin analítica. El acceso a la cuenta web usa
+Supabase Auth mediante un bundle local. Se puede abrir en local y publicar en
+GitHub Pages o Cloudflare Pages sin cambiar los enlaces.
 
 ## Ver en local
 
@@ -33,10 +33,15 @@ Huddle7.
 - `estilos.css`: sistema visual, responsive, secciones claras/oscuras y legales.
 - `producto.html`: página de producto con las secciones Analizar, Preparar, Decidir y
   Local-first; recibe los enlaces de detalle de cada objetivo.
-- `entrar.html`: acceso a la app para iniciar sesión, crear cuenta o gestionar la
-  eliminación; el botón de la cabecera lleva aquí.
+- `entrar.html`: cuenta web real. Permite crear cuenta, iniciar sesión, recuperar
+  la contraseña, cerrar sesión, editar nombre/club y cambiar la contraseña. El botón
+  de la cabecera lleva aquí.
 - `interacciones.js`: menú móvil, pestañas de objetivos, detalle al hacer clic en
   cada fila y formulario de contacto.
+- `cuenta.js`: lógica de la cuenta web (auth, perfil y contraseña).
+- `cuenta-supabase.js`: bundle local de Supabase Auth generado por
+  `npm run website:account` a partir de `.env.local`. Solo usa la clave publicable;
+  nunca la service role.
 - `privacidad.html`, `terminos.html`, `eliminar-cuenta.html`: documentos legales.
 - `favicon.svg`: icono.
 - `robots.txt`, `sitemap.xml`: indexación.
@@ -45,13 +50,41 @@ El formulario de contacto no tiene backend: prepara un correo a
 `soporte@huddle7.app` y abre el cliente de correo del visitante. Cuando haya host
 y backend, se puede sustituir por un formulario real.
 
+## Cuenta web
+
+La cuenta web está conectada al mismo Supabase que la aplicación. Para regenerar el
+bundle local después de cambiar `.env.local`:
+
+```powershell
+npm run website:account
+```
+
+En Supabase Dashboard, añade a **Authentication > URL Configuration > Redirect URLs**
+las URLs desde las que se abra la cuenta web, por ejemplo:
+
+```text
+http://localhost:8080/entrar.html
+https://saulcolacao.github.io/huddle7-web/entrar.html
+https://huddle7.app/entrar.html
+```
+
+La confirmación de email y la recuperación de contraseña dependen de la
+configuración de Supabase Auth y del correo (SMTP) del proyecto. Si se activa la
+confirmación, la web muestra el aviso correspondiente. En este proyecto la
+autenticación tiene `mailer_autoconfirm` activado, por lo que el alta entra
+directamente; antes de abrir el registro al público conviene valorar activar la
+confirmación de email y CAPTCHA. La autenticación de la web no guarda la contraseña
+en el sitio: la gestiona Supabase Auth.
+
 ## Pendiente antes de publicar
 
-- Sustituir el formulario mailto por un formulario con backend.
+- Sustituir el formulario de contacto mailto por un formulario con backend.
 - Añadir el enlace real de descarga o Microsoft Store.
 - Revisar el titular legal y el correo de soporte.
 - Publicar y comprobar las URLs legales en el dominio definitivo.
 - Valorar capturas reales de la app para sustituir las maquetas visuales.
+- Configurar las Redirect URLs de Supabase para el dominio definitivo.
+- Valorar CAPTCHA y límites de registro antes de abrir la beta al público.
 
 ## Legal
 
