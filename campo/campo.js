@@ -666,6 +666,18 @@
     showToast(changed ? 'Asistencia guardada en este dispositivo. Se sincronizará al recuperar conexión.' : 'No hay cambios pendientes.');
   }
 
+  function bulkAttendance(mode) {
+    if (!canEditAttendance() || !state.selectedSessionId) return;
+    const session = state.sessions.find(item => item.local_id === state.selectedSessionId);
+    if (!session) return;
+    for (const player of getRoster(session)) {
+      const key = attendanceKey(session.local_id, player.player_key);
+      if (mode === 'present') state.attendanceMap[key] = 'presente';
+      else delete state.attendanceMap[key];
+    }
+    render();
+  }
+
   async function saveAttendance(session) {
     if (!session || state.saving || !canEditAttendance()) return;
     const roster = getRoster(session);
@@ -729,11 +741,11 @@
     return upcoming;
   }
 
-  function openSession(sessionId) {
+  function openSession(sessionId, tab = 'plan') {
     const session = state.sessions.find(item => item.local_id === sessionId);
     if (!session) return;
     state.selectedSessionId = sessionId;
-    state.detailTab = 'plan';
+    state.detailTab = tab === 'attendance' ? 'attendance' : 'plan';
     state.view = 'sessions';
     render();
     window.scrollTo(0, 0);
@@ -933,12 +945,17 @@
     }).join('')}</div>`;
   }
 
-  function nextCard() {
+  function upcomingForHome() {
     const today = todayIso();
-    const upcoming = state.sessions
+    return state.sessions
       .filter(session => session.session_date >= today)
       .slice()
       .sort((a, b) => String(a.session_date).localeCompare(String(b.session_date)) || String(a.start_time || '').localeCompare(String(b.start_time || '')));
+  }
+
+  function nextCard() {
+    const today = todayIso();
+    const upcoming = upcomingForHome();
     if (!upcoming.length) {
       return '<div class="empty-panel"><strong>Sin entrenamientos próximos.</strong>Cuando planifiques una sesión, aparecerá aquí.</div>';
     }
@@ -953,6 +970,19 @@
         <span class="next-copy"><strong>${esc(next.title || 'Entrenamiento')}</strong><span>${esc(parts.weekday)} · ${esc(next.start_time || '—')}${next.end_time ? `–${esc(next.end_time)}` : ''}${team ? ` · ${esc(team)}` : ''}</span></span>
       </div>
       <div class="next-foot"><span>${exerciseCount} ${exerciseCount === 1 ? 'ejercicio' : 'ejercicios'}${next.session_date === today ? ' · Hoy' : ''}</span><span class="next-arrow">Ver plan</span></div>
+    </button>`;
+  }
+
+  function nextAttendanceAction() {
+    if (!canEditAttendance()) return '';
+    const next = upcomingForHome()[0];
+    if (!next) return '';
+    const roster = getRoster(next);
+    if (!roster.length) return '';
+    const parts = dateParts(next.session_date);
+    return `<button class="next-quick" type="button" data-action="open-session" data-id="${esc(next.local_id)}" data-tab="attendance">
+      <span><b>Pasar lista</b><small>${esc(parts.weekday)} · ${esc(next.start_time || '—')}${next.end_time ? `–${esc(next.end_time)}` : ''} · ${roster.length} ${roster.length === 1 ? 'jugadora' : 'jugadoras'}</small></span>
+      <span class="next-quick-arrow">Abrir</span>
     </button>`;
   }
 
@@ -978,7 +1008,7 @@
         <div class="head-actions"></div>
       </div>
       ${weekStrip()}
-      ${nextCard()}
+      <div class="next-wrap">${nextCard()}${nextAttendanceAction()}</div>
       <section class="section">
         <div class="section-head"><h2>Hoy</h2><span>${todaySessions.length} ${todaySessions.length === 1 ? 'sesión' : 'sesiones'}</span></div>
         <div class="session-stack">${todaySessions.length ? todaySessions.map(session => sessionCard(session)).join('') : '<div class="empty-panel">Hoy no hay sesiones planificadas.</div>'}</div>
@@ -1060,6 +1090,7 @@
       <div class="att-stats">${stats.map(([key, label, value]) => `<div class="att-stat is-${key}"><b>${value}</b><span>${label}</span></div>`).join('')}</div>
       ${state.offline ? '<p class="att-note">Sin conexión: los cambios se guardan en este dispositivo y se sincronizarán al volver la red.</p>' : ''}
       ${!canEdit ? '<p class="att-note">Tu rol es de solo lectura. Solo entrenadores, administradores y propietarios pueden modificar la asistencia.</p>' : ''}
+      ${canEdit ? `<div class="att-bulk"><button class="bulk-action" type="button" data-action="attendance-bulk" data-mode="present">Todos presentes</button><button class="bulk-action" type="button" data-action="attendance-bulk" data-mode="clear">Limpiar</button></div>` : ''}
       <div class="roster">${roster.map(player => {
         const status = state.attendanceMap[attendanceKey(session.local_id, player.player_key)];
         return `<div class="player-row">
@@ -1190,7 +1221,11 @@
       return;
     }
     if (action === 'open-session') {
-      openSession(target.dataset.id || '');
+      openSession(target.dataset.id || '', target.dataset.tab || 'plan');
+      return;
+    }
+    if (action === 'attendance-bulk') {
+      bulkAttendance(target.dataset.mode || '');
       return;
     }
     if (action === 'close-session') {

@@ -645,3 +645,13 @@ a, button, input, select { -webkit-tap-highlight-color: transparent; }
 .session-search::placeholder { color: var(--muted-2); }
 .session-search:focus { border-color: var(--orange); outline: none; }
 .session-card[hidden] { display: none; }
+
+
+.next-wrap { display: flex; flex-direction: column; gap: 8px; }
+.next-quick { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 13px 15px; border: 1px solid rgba(255, 107, 28, 0.35); border-radius: 14px; background: rgba(255, 107, 28, 0.08); color: var(--text); text-align: left; }
+.next-quick b { display: block; font-family: var(--display); font-size: 0.95rem; }
+.next-quick small { display: block; margin-top: 3px; color: var(--muted); font-size: 0.68rem; }
+.next-quick-arrow { color: var(--orange); font-family: var(--display); font-size: 0.7rem; font-weight: 800; }
+.att-bulk { display: flex; gap: 8px; flex-wrap: wrap; }
+.bulk-action { flex: 1; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: rgba(5, 15, 26, 0.78); color: var(--muted); font-family: var(--display); font-size: 0.68rem; font-weight: 700; }
+.bulk-action:hover { border-color: var(--line-strong); color: var(--text); }
