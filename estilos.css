@@ -750,3 +750,41 @@ section[id] { scroll-margin-top: 82px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
 }
+
+
+/* Huddle7 Campo */
+.campo-promo { position: relative; overflow: hidden; background: var(--paper); color: var(--dark); }
+.campo-promo::before {
+  content: ""; position: absolute; right: -8%; top: -24%; width: 620px; height: 620px;
+  border: 1px solid rgba(255, 107, 28, .22); border-radius: 50%;
+  box-shadow: 0 0 0 58px rgba(255, 107, 28, .04), 0 0 0 116px rgba(255, 107, 28, .025);
+  pointer-events: none;
+}
+.campo-promo-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); gap: clamp(40px, 6vw, 90px); align-items: center; max-width: 1120px; margin: 0 auto; }
+.campo-promo h2 { margin: 0; font-family: var(--display); font-size: clamp(2.8rem, 5.2vw, 5rem); font-weight: 800; line-height: .94; letter-spacing: -.055em; }
+.campo-promo h2 em { color: var(--orange); font-style: normal; }
+.campo-promo-copy > p:not(.eyebrow) { max-width: 47ch; margin: 24px 0 0; color: var(--muted-dark); font-size: .94rem; line-height: 1.7; }
+.campo-promo-points { display: flex; flex-direction: column; gap: 13px; margin: 26px 0 28px; padding: 0; list-style: none; }
+.campo-promo-points li { padding-left: 15px; border-left: 2px solid rgba(255, 107, 28, .45); color: var(--muted-dark); font-size: .84rem; line-height: 1.55; }
+.campo-promo-points strong { display: block; margin-bottom: 2px; color: var(--dark); font-family: var(--display); font-size: 1.03rem; letter-spacing: -.015em; }
+.campo-promo-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.campo-promo-note { margin: 17px 0 0; color: var(--muted-dark); font-size: .72rem; line-height: 1.5; }
+.campo-promo-art { position: relative; min-height: 590px; display: flex; align-items: center; justify-content: center; }
+.campo-promo-ring { position: absolute; width: 430px; height: 430px; border: 1px solid rgba(255, 107, 28, .22); border-radius: 50%; }
+.campo-device { position: absolute; padding: 8px; border-radius: 34px; background: linear-gradient(145deg, #0b1725, #040d16); box-shadow: 0 32px 70px rgba(7, 18, 30, .35), 0 0 0 1px rgba(7, 18, 30, .18); }
+.campo-device img { display: block; width: 100%; border-radius: 27px; }
+.campo-device-front { z-index: 2; width: 238px; transform: rotate(-3deg); }
+.campo-device-back { z-index: 1; width: 190px; opacity: .96; transform: translate(108px, 40px) rotate(5deg); }
+.campo-pwa-badge { position: absolute; z-index: 3; left: 50%; bottom: 17px; padding: 7px 11px; border: 1px solid rgba(5, 10, 16, .15); border-radius: 999px; background: var(--ink); color: var(--text); font-family: var(--display); font-size: .6rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; transform: translateX(-50%); }
+@media (max-width: 960px) {
+  .campo-promo-inner { grid-template-columns: 1fr; }
+  .campo-promo-art { min-height: 540px; }
+  .campo-promo-copy { max-width: 640px; }
+}
+@media (max-width: 560px) {
+  .campo-promo-art { min-height: 440px; }
+  .campo-device-front { width: 184px; }
+  .campo-device-back { width: 145px; transform: translate(72px, 28px) rotate(5deg); }
+  .campo-promo-ring { width: 300px; height: 300px; }
+  .campo-pwa-badge { bottom: 5px; }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050b12" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Huddle7 Campo: tus entrenamientos, el plan y la asistencia en el móvil." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="H7 Campo" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'" />
+    <title>Huddle7 Campo</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./campo.css" />
+  </head>
+  <body>
+    <div class="campo-backdrop" aria-hidden="true"></div>
+    <div id="app" class="campo-app"></div>
+    <div id="toast" class="campo-toast" role="status" aria-live="polite"></div>
+    <noscript>
+      <div class="campo-noscript">
+        <strong>Huddle7 Campo necesita JavaScript.</strong>
+        <p>Abre esta página en un navegador actualizado para consultar tus entrenamientos.</p>
+      </div>
+    </noscript>
+    <script src="./supabase.js"></script>
+    <script src="./campo.js" defer></script>
+  </body>
+</html>

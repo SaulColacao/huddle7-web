@@ -81,6 +81,16 @@ directamente; antes de abrir el registro al público conviene valorar activar la
 confirmación de email y CAPTCHA. La autenticación de la web no guarda la contraseña
 en el sitio: la gestiona Supabase Auth.
 
+## Huddle7 Campo
+
+`campo/` es una PWA móvil de campo con acceso mediante Supabase Auth, demo sin cuenta y caché offline.
+
+- `campo/index.html`, `campo/campo.css`, `campo/campo.js`.
+- `campo/manifest.webmanifest`, `campo/sw.js` y `campo/icons/`.
+- `campo/supabase.js`: copia del bundle de Supabase; se regenera con `npm run website:account`.
+- En local: `http://localhost:8080/campo/`; demo en `campo/?demo=1`.
+- En GitHub Pages: `https://saulcolacao.github.io/huddle7-web/campo/`.
+
 ## Pendiente antes de publicar
 
 - Sustituir el formulario de contacto mailto por un formulario con backend.
