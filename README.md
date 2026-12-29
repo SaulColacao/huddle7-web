@@ -84,7 +84,7 @@ en el sitio: la gestiona Supabase Auth.
 ## Descarga
 
 - Página: `descargar.html`.
-- Release 0.22.2: https://github.com/SaulColacao/huddle7-web/releases/tag/v0.22.2
+- Release 0.23.0: https://github.com/SaulColacao/huddle7-web/releases/tag/v0.23.0
 - Instalador y portable para Windows 10/11 x64; build beta sin firmar.
 - Incluye el buscador global Ctrl/Cmd + K del escritorio.
 - Los enlaces descargan directamente los assets de la release pública.
