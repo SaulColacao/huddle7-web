@@ -314,6 +314,22 @@
     render();
     try {
       if (!auth || !state.user) throw new Error('No hay sesión.');
+      const cachedAccount = readAccountCache();
+      if (navigator.onLine === false && cachedAccount && cachedAccount.userId === state.user.id && cachedAccount.orgs?.length) {
+        state.profile = cachedAccount.profile;
+        state.orgs = cachedAccount.orgs;
+        state.orgId = cachedAccount.orgId || cachedAccount.orgs[0].id;
+        state.role = cachedAccount.role || cachedAccount.orgs[0].role || 'viewer';
+        const cachedData = readDataCache(state.orgId);
+        if (cachedData) {
+          applyOrgData(cachedData);
+          state.offline = true;
+          state.loading = false;
+          render();
+          showToast('Sin conexión. Usando los últimos datos guardados.');
+          return;
+        }
+      }
       const [{ data: profile, error: profileError }, { data: memberships, error: membershipError }] = await Promise.all([
         client.from('profiles').select('id,email,full_name,club_name').eq('id', state.user.id).maybeSingle(),
         client.from('memberships').select('role,organizations(id,name)').eq('user_id', state.user.id)
@@ -1127,6 +1143,15 @@
         }
       } catch (_) {
         // Si no se puede leer la sesión, la pantalla de acceso sigue disponible.
+      }
+    }
+    if (navigator.onLine === false) {
+      const cachedAccount = readAccountCache();
+      if (cachedAccount && cachedAccount.orgs?.length) {
+        state.session = { user: { id: cachedAccount.userId, email: cachedAccount.profile?.email || '' } };
+        state.user = state.session.user;
+        await loadAccount();
+        return;
       }
     }
     if (params.get('demo') === '1' || safeGet(STORAGE_DEMO) === '1') {
