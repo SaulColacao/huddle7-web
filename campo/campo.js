@@ -79,6 +79,18 @@
     try { window.localStorage.removeItem(key); } catch (_) { /* almacenamiento no disponible */ }
   }
 
+  function clearCachedClubData() {
+    try {
+      const keys = [];
+      for (let index = 0; index < window.localStorage.length; index += 1) {
+        const key = window.localStorage.key(index);
+        if (key && (key === ACCOUNT_CACHE || key.startsWith(DATA_CACHE))) keys.push(key);
+      }
+      keys.forEach(key => window.localStorage.removeItem(key));
+      window.localStorage.removeItem(STORAGE_ORG);
+    } catch (_) { /* almacenamiento no disponible */ }
+  }
+
   function todayIso() {
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -435,6 +447,7 @@
     state.ready = true;
     state.selectedSessionId = '';
     state.view = 'today';
+    clearCachedClubData();
     safeRemove(STORAGE_DEMO);
     render();
   }
