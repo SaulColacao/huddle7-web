@@ -91,7 +91,7 @@ en el sitio: la gestiona Supabase Auth.
 
 ## Dominio y SEO
 
-La URL pública actual es `https://saulcolacao.github.io/huddle7-web/`. `sitemap.xml`, `robots.txt`, `canonical` y los metadatos `og:image` usan esa URL porque `huddle7.app` aún no resuelve en DNS. Cuando se conecte el dominio propio, actualizar esos valores y el archivo `website/CNAME` si se usa GitHub Pages con dominio personalizado.
+La URL pública actual es `https://saulcolacao.github.io/huddle7-web/`. `sitemap.xml`, `robots.txt`, `canonical`, `og:image` y el QR de Campo (`assets/qr-campo.png`) usan esa URL porque `huddle7.app` aún no resuelve en DNS. Cuando se conecte el dominio propio, actualizar esos valores y el archivo `website/CNAME` si se usa GitHub Pages con dominio personalizado.
 
 ## Huddle7 Campo
 

@@ -823,3 +823,5 @@ section[id] { scroll-margin-top: 82px; }
   .download-hero .hero-actions { align-items: stretch; }
   .download-hero .hero-actions .button { width: 100%; }
 }
+
+.download-qr { display: block; width: 132px; height: 132px; margin: 4px 0 14px; border: 1px solid var(--line-light); border-radius: 12px; background: #f4f7fb; }
