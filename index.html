@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://zjdcydnppjeffyryhemg.supabase.co; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050a10">
-  <title>Huddle7 · Del vídeo a la decisión</title>
-  <meta name="description" content="Huddle7 reúne vídeo, sesiones, evaluaciones y partidos en una aplicación de balonmano para entrenadores y clubes. Local-first, con sincronización opcional.">
+  <meta name="theme-color" content="#04090f">
+  <title>Huddle7 · Gestión y análisis de balonmano</title>
+  <meta name="description" content="Vídeo, sesiones, evaluaciones y partidos en una sola aplicación para entrenadores y clubes de balonmano. Local-first, con Supabase opcional y Huddle7 Campo para el pabellón.">
+  <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://saulcolacao.github.io/huddle7-web/">
-  <meta property="og:title" content="Huddle7 · Del vídeo a la decisión">
-  <meta property="og:description" content="Huddle7 reúne vídeo, sesiones, evaluaciones y partidos en una aplicación de balonmano para entrenadores y clubes. Local-first, con sincronización opcional.">
+  <meta property="og:title" content="Huddle7 · El partido ya pasó. La próxima decisión, no.">
+  <meta property="og:description" content="Vídeo, sesiones, evaluaciones y partidos en una sola aplicación de balonmano. Local-first, Supabase opcional y Huddle7 Campo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://saulcolacao.github.io/huddle7-web/">
   <meta property="og:site_name" content="Huddle7">
@@ -18,407 +19,571 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Huddle7 · Del vídeo a la decisión">
-  <meta name="twitter:description" content="Huddle7 reúne vídeo, sesiones, evaluaciones y partidos en una aplicación de balonmano para entrenadores y clubes. Local-first, con sincronización opcional.">
+  <meta name="twitter:title" content="Huddle7 · El partido ya pasó. La próxima decisión, no.">
+  <meta name="twitter:description" content="Vídeo, sesiones, evaluaciones y partidos en una sola aplicación de balonmano. Local-first, Supabase opcional y Huddle7 Campo.">
   <meta name="twitter:image" content="https://saulcolacao.github.io/huddle7-web/assets/og-huddle7.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="estilos.css">
+  <link rel="preload" as="image" href="assets/demo/panel.webp" type="image/webp">
+  <link rel="stylesheet" href="sitio.css">
   <script src="interacciones.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Huddle7",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "Windows 10/11",
+    "softwareVersion": "0.23.0",
+    "description": "Aplicación de gestión y análisis de balonmano con vídeo, sesiones, evaluaciones, partidos, xG, Live Stats y pizarra táctica.",
+    "url": "https://saulcolacao.github.io/huddle7-web/",
+    "image": "https://saulcolacao.github.io/huddle7-web/assets/og-huddle7.png",
+    "featureList": [
+      "Análisis de partidos y clips",
+      "Sesiones, ejercicios y pizarras tácticas",
+      "Evaluaciones físicas y técnicas",
+      "Partidos, convocatorias e informes",
+      "xG y Live Stats",
+      "Datos locales con sincronización opcional",
+      "Huddle7 Campo para el pabellón"
+    ]
+  }
+  </script>
 </head>
-<body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+<body class="h7-landing">
+  <a class="h7-skip" href="#contenido">Saltar al contenido</a>
 
-  <header class="site-header" id="top">
-    <a class="brand" href="#inicio" aria-label="Huddle7, inicio">
-      <span class="brand-mark">H7</span>
-      <span class="brand-word">Huddle7<small>balonmano</small></span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menú</button>
-    <nav class="site-nav" id="site-nav" aria-label="Principal">
-      <a href="#producto">Producto</a>
-      <a href="demo.html">Demo</a>
-      <a href="campo/">Campo</a>
-      <a href="#objetivos">Objetivos</a>
-      <a href="#modulos">Módulos</a>
-      <a href="#preguntas">Preguntas</a>
-      <a class="nav-mobile-cta" href="#contacto">Pedir acceso</a>
-    </nav>
-    <a class="header-login" href="entrar.html">Iniciar sesión</a>
-    <a class="header-cta" href="descargar.html">Descargar</a>
+  <header class="h7-header" id="top">
+    <div class="h7-header-inner">
+      <a class="h7-brand" href="#inicio" aria-label="Huddle7, inicio">
+        <span class="h7-brand-mark">H7</span>
+        <span class="h7-brand-word">Huddle7<small>balonmano</small></span>
+      </a>
+      <button class="h7-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="h7-nav" id="site-nav" aria-label="Principal">
+        <a href="#producto">Producto</a>
+        <a href="demo.html">Demo</a>
+        <a href="campo/">Campo</a>
+        <a href="#objetivos">Objetivos</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#preguntas">Preguntas</a>
+        <div class="h7-nav-mobile">
+          <a href="entrar.html">Iniciar sesión</a>
+          <a href="#contacto">Pedir acceso</a>
+          <a class="h7-nav-download" href="descargar.html">Descargar Huddle7</a>
+        </div>
+      </nav>
+      <div class="h7-header-actions">
+        <a class="h7-login" href="entrar.html">Iniciar sesión</a>
+        <a class="h7-access" href="#contacto">Pedir acceso</a>
+        <a class="h7-download" href="descargar.html">Descargar</a>
+      </div>
+    </div>
   </header>
 
   <main id="contenido">
-    <section class="hero" id="inicio">
-      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="eyebrow">Suite de balonmano</p>
-        <h1>El partido ya pasó.<br>La próxima decisión, no.</h1>
-        <p class="hero-lede">Vídeo, sesiones, evaluaciones y partidos en una sola aplicación. Para el cuerpo técnico que quiere llegar al entrenamiento con las ideas claras.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="descargar.html">Descargar Huddle7</a>
-          <a class="button button-outline" href="#objetivos">Ver qué resuelve</a>
-          <a class="button button-outline" href="demo.html">Ver demo</a>
+    <section class="h7-hero" id="inicio" aria-labelledby="hero-title">
+      <div class="h7-container h7-hero-content">
+        <p class="h7-kicker"><span class="h7-kicker-dot"></span>Suite de balonmano · acceso anticipado</p>
+        <h1 class="h7-hero-title" id="hero-title">El partido ya pasó.<br>La próxima decisión, no<span class="h7-dot">.</span></h1>
+        <p class="h7-hero-lede">Vídeo, sesiones, evaluaciones y partidos en una sola aplicación. Para el cuerpo técnico que quiere llegar al entrenamiento con las ideas claras.</p>
+        <div class="h7-hero-actions">
+          <a class="h7-button h7-button-primary" href="descargar.html">Descargar Huddle7</a>
+          <a class="h7-button h7-button-outline" href="demo.html">Probar la demo</a>
         </div>
-        <p class="hero-meta">Windows 10/11<span>·</span>Local-first<span>·</span>Supabase opcional</p>
+        <ul class="h7-hero-meta" aria-label="Disponibilidad y características principales">
+          <li>Windows 10/11</li>
+          <li>Local-first</li>
+          <li>Supabase opcional</li>
+          <li>Huddle7 Campo</li>
+        </ul>
+      </div>
+      <div class="h7-hero-stage" aria-label="Vista del producto Huddle7">
+        <div class="h7-hero-visual">
+          <div class="h7-hero-main">
+            <picture>
+              <source type="image/webp" srcset="assets/demo/panel.webp">
+              <img src="assets/demo/panel.jpg" alt="Panel de control de Huddle7 con equipos, partidos recientes y próximas sesiones de demostración" width="1424" height="905" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <figure class="h7-hero-float h7-hero-float-xg">
+            <picture>
+              <source type="image/webp" srcset="assets/demo/xg.webp">
+              <img src="assets/demo/xg.jpg" alt="xG Analyzer de Huddle7 con mapa de tiro y comparativa entre local y visitante" width="1424" height="905" decoding="async">
+            </picture>
+          </figure>
+          <figure class="h7-hero-float h7-hero-float-pizarra">
+            <picture>
+              <source type="image/webp" srcset="assets/demo/pizarra.webp">
+              <img src="assets/demo/pizarra.jpg" alt="Pizarra táctica de Huddle7 con jugadores, balón y flechas" width="1424" height="805" decoding="async">
+            </picture>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="section light metrics" id="metricas">
-      <div class="section-heading centered">
-        <h2>El detalle marca<br><em>la diferencia.</em></h2>
-        <p>Huddle7 no suma otra herramienta a tu escritorio. Ordena el trabajo que ya haces: el vídeo, la sesión, la evaluación y el partido.</p>
+    <div class="h7-proof" aria-label="Disponibilidad de Huddle7">
+      <div class="h7-container h7-proof-list">
+        <span><i aria-hidden="true"></i>App para Windows 10/11</span>
+        <span><i aria-hidden="true"></i>Datos locales</span>
+        <span><i aria-hidden="true"></i>Supabase opcional</span>
+        <span><i aria-hidden="true"></i>Huddle7 Campo PWA</span>
+        <span><i aria-hidden="true"></i>Beta abierta</span>
       </div>
-      <div class="metric-grid">
-        <div class="metric">
-          <strong>8</strong>
-          <span>áreas de trabajo conectadas</span>
+    </div>
+
+    <section class="h7-section" id="producto" aria-labelledby="producto-title">
+      <div class="h7-container h7-product-grid">
+        <div class="h7-copy">
+          <p class="h7-eyebrow">El producto</p>
+          <h2 class="h7-title" id="producto-title">El partido,<br>entero<span class="h7-dot">.</span></h2>
+          <p class="h7-lede">Del primer clip al informe final. Huddle7 reúne el vídeo, la sesión y los datos del partido en un mismo hilo, para que el cuerpo técnico trabaje con contexto.</p>
+          <ol class="h7-steps">
+            <li>
+              <span class="h7-step-num">01</span>
+              <div><h3>Analizar</h3><p>Vídeo, clips y timeline del partido. Lo que importa queda localizable en el instante exacto.</p></div>
+            </li>
+            <li>
+              <span class="h7-step-num">02</span>
+              <div><h3>Preparar</h3><p>Sesiones, ejercicios y pizarras enlazados con lo que acabas de ver.</p></div>
+            </li>
+            <li>
+              <span class="h7-step-num">03</span>
+              <div><h3>Decidir</h3><p>Evaluaciones, informes y datos para decidir el siguiente entrenamiento con criterio.</p></div>
+            </li>
+          </ol>
+          <p class="h7-text-link-row"><a class="h7-text-link" href="producto.html">Ver el producto en detalle</a></p>
         </div>
-        <div class="metric">
-          <strong>0</strong>
-          <span>dependencia de internet</span>
+        <div class="h7-visual-stack" data-reveal>
+          <figure class="h7-shot h7-shot-main">
+            <picture>
+              <source type="image/webp" srcset="assets/demo/club.webp">
+              <img src="assets/demo/club.jpg" alt="Club y plantillas de Huddle7 con equipos y jugadoras de demostración" width="1424" height="905" loading="lazy" decoding="async">
+            </picture>
+            <span class="h7-shot-label">Club y plantillas</span>
+          </figure>
+          <figure class="h7-shot h7-shot-small">
+            <picture>
+              <source type="image/webp" srcset="assets/demo/temporada.webp">
+              <img src="assets/demo/temporada.jpg" alt="Resumen de temporada de Huddle7 con resultados, partidos y evolución" width="1424" height="905" loading="lazy" decoding="async">
+            </picture>
+          </figure>
         </div>
       </div>
-      <p class="metric-note">Una sola aplicación. Tu criterio, tus datos y tu equipo.</p>
     </section>
 
-    <section class="section dark objectives" id="objetivos">
-      <div class="objectives-head">
-        <p class="eyebrow">Para el cuerpo técnico</p>
-        <h2>¿Cuál es tu objetivo?</h2>
-      </div>
-      <div class="goal-tabs" role="tablist" aria-label="Objetivos de Huddle7">
-        <button class="goal-tab is-active" type="button" role="tab" id="tab-analizar" aria-controls="panel-analizar" aria-selected="true" data-goal-tab>Analizar</button>
-        <button class="goal-tab" type="button" role="tab" id="tab-preparar" aria-controls="panel-preparar" aria-selected="false" data-goal-tab>Preparar</button>
-        <button class="goal-tab" type="button" role="tab" id="tab-decidir" aria-controls="panel-decidir" aria-selected="false" data-goal-tab>Decidir</button>
-      </div>
-      <div class="goal-panels">
-        <div class="goal-panel" role="tabpanel" id="panel-analizar" aria-labelledby="tab-analizar" data-goal-panel>
-          <ul class="goal-list">
-            <li><button class="goal-row is-active" type="button" aria-pressed="true" data-goal-title="Vídeo y clips" data-goal-text="El editor abre el partido completo y te deja marcar cualquier acción. Cada clip conserva contexto antes y después y vuelve al vídeo en el instante exacto." data-goal-href="producto.html#video">
-              <span class="goal-index">01</span><strong>Vídeo y clips</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="Timeline del partido" data-goal-text="Todos los eventos quedan ordenados en una línea de tiempo para revisar qué pasó, cuándo y en qué contexto sin buscar entre archivos." data-goal-href="producto.html#timeline">
-              <span class="goal-index">02</span><strong>Timeline del partido</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="Informes y montajes" data-goal-text="Reúne los clips que importan, prepáralos para la sesión y comparte un informe con la lectura del partido." data-goal-href="producto.html#timeline">
-              <span class="goal-index">03</span><strong>Informes y montajes</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="xG y Live Stats" data-goal-text="El xG y las Live Stats ayudan a leer la calidad de los lanzamientos y cómo cambia el partido mientras sucede." data-goal-href="producto.html#datos">
-              <span class="goal-index">04</span><strong>xG y Live Stats</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="Mapas de tiro" data-goal-text="Mira qué zonas generan más lanzamientos y cómo se distribuyen las acciones del equipo." data-goal-href="producto.html#mapas">
-              <span class="goal-index">05</span><strong>Mapas de tiro</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-          </ul>
-          <div class="goal-detail" data-goal-detail aria-live="polite">
-            <p data-goal-detail-text>El editor abre el partido completo y te deja marcar cualquier acción. Cada clip conserva contexto antes y después y vuelve al vídeo en el instante exacto.</p>
-            <a class="goal-detail-link" data-goal-detail-link href="producto.html#video">Ver más sobre Vídeo y clips</a>
+    <section class="h7-section h7-section--soft" id="objetivos" aria-labelledby="objetivos-title">
+      <div class="h7-container">
+        <div class="h7-section-head h7-section-head--split" data-reveal>
+          <div>
+            <p class="h7-eyebrow">Objetivos</p>
+            <h2 class="h7-title" id="objetivos-title">¿Cuál es tu objetivo<span class="h7-dot">?</span></h2>
+          </div>
+          <div class="h7-tabs" role="tablist" aria-label="Objetivos de Huddle7">
+            <button class="h7-tab is-active" type="button" role="tab" id="tab-analizar" aria-controls="panel-analizar" aria-selected="true" data-goal-tab>Analizar</button>
+            <button class="h7-tab" type="button" role="tab" id="tab-preparar" aria-controls="panel-preparar" aria-selected="false" data-goal-tab>Preparar</button>
+            <button class="h7-tab" type="button" role="tab" id="tab-decidir" aria-controls="panel-decidir" aria-selected="false" data-goal-tab>Decidir</button>
           </div>
         </div>
-        <div class="goal-panel" role="tabpanel" id="panel-preparar" aria-labelledby="tab-preparar" data-goal-panel hidden>
-          <ul class="goal-list">
-            <li><button class="goal-row is-active" type="button" aria-pressed="true" data-goal-title="Sesiones" data-goal-text="Planifica cada entrenamiento con objetivos, duración y ejercicios. Lo que preparas queda a mano la semana siguiente." data-goal-href="producto.html#sesiones">
-              <span class="goal-index">01</span><strong>Sesiones</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="Ejercicios y pizarras" data-goal-text="Guarda ejercicios, adjunta pizarras y recupera la idea exacta que quieres entrenar." data-goal-href="producto.html#ejercicios">
-              <span class="goal-index">02</span><strong>Ejercicios y pizarras</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="Asistencia" data-goal-text="Registra la asistencia de cada sesión y consulta el estado de las jugadoras." data-goal-href="producto.html#asistencia">
-              <span class="goal-index">03</span><strong>Asistencia</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="Biblioteca del club" data-goal-text="Una biblioteca con el material que ya funciona y que el cuerpo técnico puede reutilizar." data-goal-href="producto.html#biblioteca">
-              <span class="goal-index">04</span><strong>Biblioteca del club</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="Preparación semanal" data-goal-text="Del análisis del partido a una sesión concreta y de vuelta al entrenamiento." data-goal-href="producto.html#sesiones">
-              <span class="goal-index">05</span><strong>Preparación semanal</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-          </ul>
-          <div class="goal-detail" data-goal-detail aria-live="polite">
-            <p data-goal-detail-text>Planifica cada entrenamiento con objetivos, duración y ejercicios. Lo que preparas queda a mano la semana siguiente.</p>
-            <a class="goal-detail-link" data-goal-detail-link href="producto.html#sesiones">Ver más sobre Sesiones</a>
-          </div>
-        </div>
-        <div class="goal-panel" role="tabpanel" id="panel-decidir" aria-labelledby="tab-decidir" data-goal-panel hidden>
-          <ul class="goal-list">
-            <li><button class="goal-row is-active" type="button" aria-pressed="true" data-goal-title="Evaluaciones" data-goal-text="Tests físicos y técnicos en una misma matriz para comparar jugadoras y momentos." data-goal-href="producto.html#evaluaciones">
-              <span class="goal-index">01</span><strong>Evaluaciones</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="Matriz de jugadoras" data-goal-text="Todas las marcas y jugadoras en una sola lectura, con medias y percentiles." data-goal-href="producto.html#matriz">
-              <span class="goal-index">02</span><strong>Matriz de jugadoras</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="Objetivos y evolución" data-goal-text="Marca objetivos individuales y revisa la evolución entre semanas y evaluaciones." data-goal-href="producto.html#objetivos">
-              <span class="goal-index">03</span><strong>Objetivos y evolución</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="Convocatorias e informes" data-goal-text="Prepara convocatorias, reúne el análisis y comparte una lectura común del partido." data-goal-href="producto.html#partidos">
-              <span class="goal-index">04</span><strong>Convocatorias e informes</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-            <li><button class="goal-row" type="button" aria-pressed="false" data-goal-title="Club y permisos" data-goal-text="Organiza equipos, miembros y roles para que cada persona vea lo que necesita." data-goal-href="producto.html#club">
-              <span class="goal-index">05</span><strong>Club y permisos</strong><span class="goal-arrow" aria-hidden="true"></span>
-            </button></li>
-          </ul>
-          <div class="goal-detail" data-goal-detail aria-live="polite">
-            <p data-goal-detail-text>Tests físicos y técnicos en una misma matriz para comparar jugadoras y momentos.</p>
-            <a class="goal-detail-link" data-goal-detail-link href="producto.html#evaluaciones">Ver más sobre Evaluaciones</a>
-          </div>
-        </div>
-      </div>    </section>
-
-    <section class="showcase" id="producto">
-      <div class="showcase-copy">
-        <p class="eyebrow">El producto</p>
-        <h2>El partido,<br>entero.</h2>
-        <p>Del primer clip al informe final. Huddle7 reúne el vídeo, la sesión y los datos del partido en un mismo hilo, para que el cuerpo técnico trabaje con contexto.</p>
-        <div class="showcase-facts">
-          <div><strong>1</strong><span>flujo de trabajo</span></div>
-          <div><strong>3</strong><span>pasos: analizar, preparar, decidir</span></div>
-        </div>
-        <div class="showcase-actions">
-          <a class="button button-light" href="producto.html">Ver producto en detalle</a>
-          <a class="button button-outline" href="demo.html">Ver demo</a>
-        </div>
-      </div>
-      <div class="product-mock" aria-hidden="true">
-        <div class="mock-bar">
-          <span class="mock-logo">H7</span>
-          <span class="mock-title">Huddle7 · Partido</span>
-          <span class="mock-status">Demo</span>
-        </div>
-        <div class="mock-body">
-          <aside class="mock-rail">
-            <span class="is-active">Vídeo</span>
-            <span>Sesión</span>
-            <span>Informe</span>
-          </aside>
-          <div class="mock-main">
-            <div class="mock-head">
-              <div><span class="mock-kicker">Análisis</span><strong>Local vs Visitante</strong></div>
-              <span class="mock-chip">42 clips</span>
+        <div class="h7-objective-panels" data-reveal>
+          <section class="h7-objective-panel" role="tabpanel" id="panel-analizar" aria-labelledby="tab-analizar" data-goal-panel>
+            <div class="h7-objective-lead">
+              <span class="h7-objective-num">01 · Analizar</span>
+              <h3>Del vídeo a la decisión.</h3>
+              <p>El editor abre el partido completo y te deja marcar cualquier acción. Cada clip conserva contexto antes y después y vuelve al vídeo en el instante exacto.</p>
             </div>
-            <div class="mock-timeline">
-              <div class="mock-track">
-                <span class="mock-event"></span>
-                <span class="mock-event"></span>
-                <span class="mock-event"></span>
-                <span class="mock-event"></span>
-                <span class="mock-event"></span>
-                <span class="mock-event"></span>
-                <span class="mock-event"></span>
-                <span class="mock-event"></span>
-                <span class="mock-clip"><b>6,0 s</b></span>
-                <span class="mock-play"></span>
-              </div>
-              <div class="mock-time"><span>00:00</span><span>01:33:51</span></div>
+            <ul class="h7-objective-list">
+              <li><strong>Vídeo y clips</strong><span>Marca, corta y vuelve al instante exacto.</span></li>
+              <li><strong>Timeline del partido</strong><span>Todos los eventos ordenados en una línea de tiempo.</span></li>
+              <li><strong>Informes y montajes</strong><span>Reúne los clips que importan para la sesión.</span></li>
+              <li><strong>xG y Live Stats</strong><span>Calidad de lanzamiento y lectura del partido en directo.</span></li>
+              <li><strong>Mapas de tiro</strong><span>Mira qué zonas generan más lanzamientos.</span></li>
+            </ul>
+          </section>
+          <section class="h7-objective-panel" role="tabpanel" id="panel-preparar" aria-labelledby="tab-preparar" data-goal-panel hidden>
+            <div class="h7-objective-lead">
+              <span class="h7-objective-num">02 · Preparar</span>
+              <h3>Del análisis a la sesión.</h3>
+              <p>Planifica cada entrenamiento con objetivos, duración y ejercicios. Lo que preparas queda a mano la semana siguiente y en el pabellón.</p>
             </div>
-            <div class="mock-cards">
-              <div class="mock-card"><span>Contraataque</span><strong>Gol · #11</strong><small>01:22:57.5</small></div>
-              <div class="mock-card"><span>Lanzamientos</span><strong>6 / 11</strong><small>segunda parte</small></div>
-              <div class="mock-card"><span>Lectura</span><strong>+0,8 xG</strong><small>contraataque</small></div>
+            <ul class="h7-objective-list">
+              <li><strong>Sesiones</strong><span>Objetivos, duración y ejercicios por entrenamiento.</span></li>
+              <li><strong>Ejercicios y pizarras</strong><span>Guarda ejercicios y adjunta la idea exacta que quieres entrenar.</span></li>
+              <li><strong>Asistencia</strong><span>Registra la asistencia y consulta el estado de las jugadoras.</span></li>
+              <li><strong>Biblioteca del club</strong><span>Reutiliza el material que ya funciona.</span></li>
+              <li><strong>Preparación semanal</strong><span>Del partido a la sesión y de vuelta al entrenamiento.</span></li>
+            </ul>
+          </section>
+          <section class="h7-objective-panel" role="tabpanel" id="panel-decidir" aria-labelledby="tab-decidir" data-goal-panel hidden>
+            <div class="h7-objective-lead">
+              <span class="h7-objective-num">03 · Decidir</span>
+              <h3>Mira atrás para decidir hacia dónde ir.</h3>
+              <p>Tests físicos y técnicos, objetivos individuales y evolución en el tiempo. La información del club, ordenada para tomar decisiones.</p>
             </div>
-          </div>
+            <ul class="h7-objective-list">
+              <li><strong>Evaluaciones</strong><span>Tests físicos y técnicos en una misma matriz.</span></li>
+              <li><strong>Matriz de jugadoras</strong><span>Marcas, medias y percentiles en una sola lectura.</span></li>
+              <li><strong>Objetivos y evolución</strong><span>Revisa la evolución entre semanas y evaluaciones.</span></li>
+              <li><strong>Convocatorias e informes</strong><span>Prepara convocatorias y comparte una lectura del partido.</span></li>
+              <li><strong>Club y permisos</strong><span>Equipos, miembros y roles para cada persona.</span></li>
+            </ul>
+          </section>
         </div>
       </div>
     </section>
 
-    <section class="cta-band">
-      <p class="eyebrow">Tu próximo paso</p>
-      <h2>¿Tienes un equipo que quiere jugar mejor?</h2>
-      <p>Cuéntanos cómo entrenas y te enseñamos cómo encaja Huddle7 en tu semana.</p>
-      <a class="button button-dark" href="#contacto">Pedir acceso</a>
+    <section class="h7-section" id="modulos" aria-labelledby="modulos-title">
+      <div class="h7-container">
+        <div class="h7-section-head h7-section-head--center" data-reveal>
+          <p class="h7-eyebrow">Módulos</p>
+          <h2 class="h7-title" id="modulos-title">Todo el trabajo,<br>en un solo sitio<span class="h7-dot">.</span></h2>
+          <p class="h7-lede">Cuatro formas de trabajar que comparten los mismos datos, el mismo vídeo y el mismo contexto.</p>
+        </div>
+        <div class="h7-modules">
+          <article class="h7-module h7-module--video" data-reveal>
+            <div class="h7-module-copy">
+              <span class="h7-module-kicker">01 · Vídeo y análisis</span>
+              <h3>El partido, entero.</h3>
+              <p>Marca lo que importa, corta la acción y vuelve al instante exacto. El clip conserva el contexto del partido.</p>
+              <ul class="h7-chip-list" aria-label="Funciones de vídeo y análisis">
+                <li>Análisis de partidos</li>
+                <li>Clips</li>
+                <li>Timeline</li>
+                <li>Informes y montajes</li>
+                <li>xG y Live Stats</li>
+                <li>Mapas de tiro</li>
+              </ul>
+            </div>
+            <figure class="h7-module-media">
+              <picture>
+                <source type="image/webp" srcset="assets/demo/xg.webp">
+                <img src="assets/demo/xg.jpg" alt="xG Analyzer de Huddle7 con mapa de tiro y comparativa local y visitante" width="1424" height="905" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </article>
+
+          <article class="h7-module h7-module--sessions" data-reveal>
+            <div class="h7-module-copy">
+              <span class="h7-module-kicker">02 · Sesiones y entrenamiento</span>
+              <h3>Del análisis a la sesión.</h3>
+              <p>Planifica entrenamientos, guarda ejercicios, adjunta pizarras y controla la asistencia.</p>
+              <ul class="h7-check-list">
+                <li>Planificación de entrenamientos</li>
+                <li>Ejercicios</li>
+                <li>Pizarras tácticas</li>
+                <li>Control de asistencia</li>
+                <li>Preparación semanal</li>
+                <li>Biblioteca del club</li>
+              </ul>
+            </div>
+            <figure class="h7-module-media">
+              <picture>
+                <source type="image/webp" srcset="assets/demo/pizarra.webp">
+                <img src="assets/demo/pizarra.jpg" alt="Pizarra táctica de Huddle7 con jugadores, balón y flechas" width="1424" height="805" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </article>
+
+          <article class="h7-module h7-module--eval" data-reveal>
+            <figure class="h7-module-media">
+              <picture>
+                <source type="image/webp" srcset="assets/demo/temporada.webp">
+                <img src="assets/demo/temporada.jpg" alt="Historial y temporada de Huddle7 con resultados, partidos y evolución" width="1424" height="905" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+            <div class="h7-module-copy">
+              <span class="h7-module-kicker">03 · Evaluaciones</span>
+              <h3>La evolución,<br>en una matriz.</h3>
+              <p>Tests físicos y técnicos, objetivos individuales y evolución en el tiempo.</p>
+              <ul class="h7-line-list">
+                <li>Tests físicos y técnicos</li>
+                <li>Matriz de jugadoras</li>
+                <li>Objetivos</li>
+                <li>Evolución</li>
+                <li>Informes</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="h7-module h7-module--match" data-reveal>
+            <div class="h7-module-copy">
+              <span class="h7-module-kicker">04 · Partidos</span>
+              <h3>Cada jornada,<br>con contexto.</h3>
+              <p>Convocatorias, informes, mapas de tiro y la información de cada partido en el mismo lugar.</p>
+              <ul class="h7-line-list">
+                <li>Convocatorias</li>
+                <li>Informes</li>
+                <li>Mapas de tiro</li>
+                <li>Información de la jornada</li>
+              </ul>
+            </div>
+            <figure class="h7-module-media">
+              <picture>
+                <source type="image/webp" srcset="assets/demo/panel.webp">
+                <img src="assets/demo/panel.jpg" alt="Panel de Huddle7 con partidos recientes, equipos y sesiones" width="1424" height="905" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="section light modules" id="modulos">
-      <div class="section-heading centered">
-        <p class="eyebrow">Módulos</p>
-        <h2>Todo el trabajo,<br><em>en un solo sitio.</em></h2>
-        <p>Cuatro formas de trabajar que comparten los mismos datos, el mismo vídeo y el mismo contexto.</p>
+    <section class="h7-section h7-demo" id="demo" aria-labelledby="demo-title">
+      <div class="h7-container">
+        <div class="h7-section-head h7-section-head--split" data-reveal>
+          <div>
+            <p class="h7-eyebrow">Demo</p>
+            <h2 class="h7-title" id="demo-title">Así se trabaja,<br>de verdad<span class="h7-dot">.</span></h2>
+          </div>
+          <p>Capturas reales de Huddle7 con la biblioteca de demostración. Sin datos de clubes reales ni montajes.</p>
+        </div>
+        <div class="h7-demo-viewer" data-demo-group data-reveal>
+          <div class="h7-demo-tabs" role="tablist" aria-label="Pantallas de Huddle7">
+            <button class="h7-demo-tab is-active" type="button" role="tab" id="demo-tab-panel" aria-controls="demo-panel" aria-selected="true" data-demo-tab>Panel</button>
+            <button class="h7-demo-tab" type="button" role="tab" id="demo-tab-xg" aria-controls="demo-xg" aria-selected="false" data-demo-tab>Vídeo y xG</button>
+            <button class="h7-demo-tab" type="button" role="tab" id="demo-tab-temporada" aria-controls="demo-temporada" aria-selected="false" data-demo-tab>Temporada</button>
+            <button class="h7-demo-tab" type="button" role="tab" id="demo-tab-pizarra" aria-controls="demo-pizarra" aria-selected="false" data-demo-tab>Pizarra</button>
+            <button class="h7-demo-tab" type="button" role="tab" id="demo-tab-club" aria-controls="demo-club" aria-selected="false" data-demo-tab>Club</button>
+          </div>
+          <div class="h7-demo-panels">
+            <div class="h7-demo-panel is-active" id="demo-panel" role="tabpanel" aria-labelledby="demo-tab-panel" data-demo-panel>
+              <figure>
+                <picture>
+                  <source type="image/webp" srcset="assets/demo/panel.webp">
+                  <img src="assets/demo/panel.jpg" alt="Panel de control de Huddle7 con equipos, partidos recientes y próximas sesiones" width="1424" height="905" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="h7-demo-caption"><div><strong>Tu semana</strong><span>Partidos recientes, equipos y próximas sesiones en una sola vista para empezar a trabajar.</span></div><small>Demo local</small></figcaption>
+              </figure>
+            </div>
+            <div class="h7-demo-panel" id="demo-xg" role="tabpanel" aria-labelledby="demo-tab-xg" data-demo-panel hidden>
+              <figure>
+                <picture>
+                  <source type="image/webp" srcset="assets/demo/xg.webp">
+                  <img src="assets/demo/xg.jpg" alt="xG Analyzer de Huddle7 con mapa de tiro y comparativa local y visitante" width="1424" height="905" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="h7-demo-caption"><div><strong>xG y mapa de tiro</strong><span>Dónde se lanza, qué calidad tiene cada ocasión y cómo se compara local y visitante.</span></div><small>Datos de ejemplo</small></figcaption>
+              </figure>
+            </div>
+            <div class="h7-demo-panel" id="demo-temporada" role="tabpanel" aria-labelledby="demo-tab-temporada" data-demo-panel hidden>
+              <figure>
+                <picture>
+                  <source type="image/webp" srcset="assets/demo/temporada.webp">
+                  <img src="assets/demo/temporada.jpg" alt="Resumen de temporada de Huddle7 con resultados, partidos y evolución" width="1424" height="905" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="h7-demo-caption"><div><strong>Temporada</strong><span>Resultados, partidos, sesiones y evolución para mirar atrás antes de decidir el siguiente paso.</span></div><small>Datos de ejemplo</small></figcaption>
+              </figure>
+            </div>
+            <div class="h7-demo-panel" id="demo-pizarra" role="tabpanel" aria-labelledby="demo-tab-pizarra" data-demo-panel hidden>
+              <figure>
+                <picture>
+                  <source type="image/webp" srcset="assets/demo/pizarra.webp">
+                  <img src="assets/demo/pizarra.jpg" alt="Pizarra táctica de Huddle7 con jugadores, balón y flechas" width="1424" height="805" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="h7-demo-caption"><div><strong>Pizarra táctica</strong><span>Jugadoras, balón, flechas y anotaciones para preparar ejercicios y secuencias de juego.</span></div><small>Datos de ejemplo</small></figcaption>
+              </figure>
+            </div>
+            <div class="h7-demo-panel" id="demo-club" role="tabpanel" aria-labelledby="demo-tab-club" data-demo-panel hidden>
+              <figure>
+                <picture>
+                  <source type="image/webp" srcset="assets/demo/club.webp">
+                  <img src="assets/demo/club.jpg" alt="Pantalla de club de Huddle7 con equipos y plantillas de demostración" width="1424" height="905" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="h7-demo-caption"><div><strong>Club y equipos</strong><span>Equipos, plantillas y estructura del club en la misma base local que comparten los módulos.</span></div><small>Datos de ejemplo</small></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="h7-demo-foot">
+          <p>Capturas de la versión actual con la biblioteca de demostración. El nombre y los datos son de ejemplo.</p>
+          <a class="h7-text-link" href="demo.html">Abrir la demo completa</a>
+        </div>
       </div>
-      <div class="module-grid">
-        <article class="module-card">
-          <div class="module-visual module-video"><span class="module-number">01</span><span class="module-word">Vídeo</span></div>
-          <div class="module-copy">
-            <h3>Vídeo y clips</h3>
-            <p>Marca lo que importa, corta la acción y vuelve al instante exacto. El clip conserva el contexto del partido.</p>
-          </div>
-        </article>
-        <article class="module-card">
-          <div class="module-visual module-session"><span class="module-number">02</span><span class="module-word">Sesión</span></div>
-          <div class="module-copy">
-            <h3>Sesiones y ejercicios</h3>
-            <p>Planifica entrenamientos, guarda ejercicios, adjunta pizarras y controla la asistencia.</p>
-          </div>
-        </article>
-        <article class="module-card">
-          <div class="module-visual module-evaluation"><span class="module-number">03</span><span class="module-word">Evaluación</span></div>
-          <div class="module-copy">
-            <h3>Evaluaciones</h3>
-            <p>Tests, matriz de jugadoras, medias, objetivos y evolución en una sola lectura.</p>
-          </div>
-        </article>
-        <article class="module-card">
-          <div class="module-visual module-match"><span class="module-number">04</span><span class="module-word">Partido</span></div>
-          <div class="module-copy">
-            <h3>Partidos e informes</h3>
-            <p>Convocatorias, informes, mapas de tiro y el trabajo de cada jornada.</p>
-          </div>
-        </article>
-      </div>
-      <div class="module-action"><a class="button button-primary" href="#contacto">Pedir acceso</a></div>
     </section>
 
-    <section class="section light campo-promo" id="campo">
-      <div class="campo-promo-inner">
-        <div class="campo-promo-copy">
-          <p class="eyebrow">Nuevo · Huddle7 Campo</p>
-          <h2>El plan baja<br><em>a la pista.</em></h2>
-          <p>Huddle7 Campo es la app para el móvil: el entrenamiento, sus ejercicios y la asistencia, listos para usar en el pabellón. Se instala como app y funciona aunque no haya cobertura.</p>
-          <ul class="campo-promo-points">
-            <li><strong>La sesión, entera.</strong><span>Objetivos, ejercicios y pizarras en un formato pensado para la mano.</span></li>
-            <li><strong>Pasar lista, sin fricción.</strong><span>Abre la lista desde el próximo entrenamiento, marca todos presentes y corrige las excepciones. Si se va la red, se guarda en el móvil y se sincroniza al volver.</span></li>
-            <li><strong>Hecho para la pista.</strong><span>Instalable, fuera de la barra del navegador y con los últimos datos disponibles sin red.</span></li>
+    <section class="h7-section h7-campo" id="campo" aria-labelledby="campo-title">
+      <div class="h7-container h7-campo-grid">
+        <div class="h7-campo-copy" data-reveal>
+          <p class="h7-eyebrow">Huddle7 Campo</p>
+          <h2 class="h7-title" id="campo-title">El plan baja<br>a la pista<span class="h7-dot">.</span></h2>
+          <p class="h7-lede">La app para el móvil: la sesión, los ejercicios, las pizarras y la asistencia, listas en el pabellón. Se instala como PWA y sigue funcionando sin cobertura.</p>
+          <ul class="h7-campo-points">
+            <li><strong>La sesión, entera.</strong><span>Objetivos, ejercicios y pizarras adjuntas en un formato pensado para la mano.</span></li>
+            <li><strong>Pasar lista, sin fricción.</strong><span>Abre la lista, marca presentes y corrige las excepciones.</span></li>
+            <li><strong>Sin red.</strong><span>Los cambios se guardan en el dispositivo y se sincronizan al volver.</span></li>
+            <li><strong>Mismo ecosistema.</strong><span>La misma cuenta y los mismos datos que la app de Windows.</span></li>
           </ul>
-          <div class="campo-promo-actions">
-            <a class="button button-primary" href="campo/">Abrir Huddle7 Campo</a>
-            <a class="button button-outline-dark" href="campo/?demo=1">Probar la demo</a>
+          <div class="h7-campo-actions">
+            <a class="h7-button h7-button-primary" href="campo/">Abrir Huddle7 Campo</a>
+            <a class="h7-button h7-button-outline" href="campo/?demo=1">Probar la demo</a>
           </div>
-          <p class="campo-promo-note">La PWA usa la misma cuenta y los mismos datos que la app de Windows. Se instala en iOS, Android o escritorio.</p>
+          <p class="h7-campo-note">PWA instalable en iOS, Android o escritorio. No requiere tienda de aplicaciones.</p>
         </div>
-        <div class="campo-promo-art">
-          <span class="campo-promo-ring" aria-hidden="true"></span>
-          <div class="campo-device campo-device-back"><img src="assets/campo/campo-asistencia.jpg" alt="Asistencia de un entrenamiento en Huddle7 Campo" loading="lazy"></div>
-          <div class="campo-device campo-device-front"><img src="assets/campo/campo-home.jpg" alt="Pantalla de inicio de Huddle7 Campo" loading="lazy"></div>
-          <span class="campo-pwa-badge">PWA · instalable · offline</span>
+        <div class="h7-campo-art" data-reveal aria-label="Capturas de Huddle7 Campo">
+          <figure class="h7-phone h7-phone-back">
+            <picture>
+              <source type="image/webp" srcset="assets/campo/campo-asistencia.webp">
+              <img src="assets/campo/campo-asistencia.jpg" alt="Control de asistencia de un entrenamiento en Huddle7 Campo" width="780" height="1688" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="h7-phone h7-phone-front">
+            <picture>
+              <source type="image/webp" srcset="assets/campo/campo-home.webp">
+              <img src="assets/campo/campo-home.jpg" alt="Pantalla de inicio de Huddle7 Campo con próximos entrenamientos" width="780" height="1688" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <span class="h7-pwa-badge">PWA · instalable · offline</span>
         </div>
       </div>
     </section>
 
-    <section class="section dark beta" id="beta">
-      <div class="section-heading centered">
-        <p class="eyebrow">Acceso anticipado</p>
-        <h2>La beta,<br><em>por dentro.</em></h2>
-        <p>Huddle7 está en acceso anticipado. La beta incluye la app de Windows, la cuenta web y los módulos principales de trabajo.</p>
-      </div>
-      <div class="beta-grid">
-        <article class="beta-card">
-          <span class="access-step">01</span>
-          <h3>Una cuenta</h3>
-          <p>La misma cuenta sirve para la web y para la app de Windows.</p>
-        </article>
-        <article class="beta-card">
-          <span class="access-step">02</span>
-          <h3>Local-first</h3>
-          <p>Tus datos viven en tu equipo. Supabase es opcional y se activa cuando lo necesitas.</p>
-        </article>
-        <article class="beta-card">
-          <span class="access-step">03</span>
-          <h3>Módulos de trabajo</h3>
-          <p>Vídeo, sesiones, evaluaciones, partidos, xG y Live Stats en una misma aplicación.</p>
-        </article>
-        <article class="beta-card">
-          <span class="access-step">04</span>
-          <h3>Soporte directo</h3>
-          <p>Durante la beta puedes escribirnos y contarnos qué necesitas.</p>
-        </article>
-      </div>
-      <div class="beta-actions">
-        <a class="button button-primary" href="descargar.html">Descargar para Windows</a>
-        <a class="button button-outline" href="entrar.html?modo=crear#cuenta-web">Crear cuenta</a>
-        <a class="button button-outline" href="#contacto">Pedir acceso</a>
-      </div>
-      <p class="beta-note">Acceso anticipado abierto. Los planes y condiciones se anunciarán antes de salir de beta.</p>
-    </section>
-
-    <section class="section light faq" id="preguntas">
-      <div class="section-heading centered">
-        <p class="eyebrow">Antes de empezar</p>
-        <h2>Preguntas frecuentes.</h2>
-        <p>Lo que suele preguntar el cuerpo técnico antes de probar Huddle7.</p>
-      </div>
-      <div class="faq-grid">
-        <article class="faq-card">
-          <h3>¿Funciona sin internet?</h3>
-          <p>Sí. Huddle7 está pensado para trabajar en local en el pabellón, en casa o en el autobús. La nube no es un requisito.</p>
-        </article>
-        <article class="faq-card">
-          <h3>¿Dónde se guardan mis datos?</h3>
-          <p>En tu ordenador, en la carpeta local de Huddle7. Si activas Supabase, podrás compartir y sincronizar el club.</p>
-        </article>
-        <article class="faq-card">
-          <h3>¿Necesito Supabase?</h3>
-          <p>No para empezar. Supabase es opcional y añade cuenta, club y sincronización entre miembros.</p>
-        </article>
-        <article class="faq-card">
-          <h3>¿En qué plataformas funciona?</h3>
-          <p>En Windows 10/11, con instalador y modo portable. La beta 0.23.0 ya está disponible en la página de descarga.</p>
-        </article>
-        <article class="faq-card">
-          <h3>¿El instalador está firmado?</h3>
-          <p>Todavía no. La beta 0.23.0 es una build sin certificado de firma, así que Windows puede mostrar un aviso de SmartScreen. Puedes comprobar su SHA-256 con los checksums de la release. Si has verificado el hash, elige «Más información» → «Ejecutar de todas formas».</p>
-        </article>
-        <article class="faq-card">
-          <h3>¿Cómo abro Huddle7 en el móvil?</h3>
-          <p>Huddle7 Campo es una PWA instalable. Abre la página de Campo desde el móvil, inicia sesión o prueba la demo y añádela a la pantalla de inicio. No requiere tienda de aplicaciones.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section dark contact" id="contacto">
-      <div class="contact-copy">
-        <p class="eyebrow">Hablemos</p>
-        <h2>Aquí empieza<br>tu próxima jugada.</h2>
-        <p>Si entrenas un equipo y quieres probar Huddle7 antes de la publicación, escríbenos. Te contamos cómo acceder a la beta y qué incluye.</p>
-        <a class="contact-mail" href="mailto:soporte@huddle7.app">soporte@huddle7.app</a>
-      </div>
-      <form class="contact-form" id="contact-form" action="mailto:soporte@huddle7.app" method="post" enctype="text/plain">
-        <div class="form-row">
-          <label>Nombre<input type="text" name="name" autocomplete="name" required></label>
-          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <section class="h7-section" id="ventajas" aria-labelledby="ventajas-title">
+      <div class="h7-container h7-values-grid">
+        <div class="h7-values-lead">
+          <p class="h7-eyebrow">Por qué Huddle7</p>
+          <h2 class="h7-title" id="ventajas-title">Un método,<br>no una carpeta<br>de archivos<span class="h7-dot">.</span></h2>
+          <p class="h7-lede">Huddle7 no añade otra herramienta a tu escritorio. Ordena lo que ya haces para que el vídeo, la sesión y la decisión hablen el mismo idioma.</p>
+          <p class="h7-text-link-row"><a class="h7-text-link" href="seguridad.html">Cómo cuidamos los datos</a></p>
         </div>
-        <label>Club o equipo<input type="text" name="club" autocomplete="organization"></label>
-        <label>Mensaje<textarea name="message" rows="4" required></textarea></label>
-        <label class="check"><input type="checkbox" name="privacy" required><span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span></label>
-        <button class="button button-primary" type="submit">Quiero probar Huddle7</button>
-        <p class="form-note" role="status">Al enviar se abrirá tu aplicación de correo.</p>
-      </form>
+        <div class="h7-values" data-reveal>
+          <div class="h7-value"><span class="h7-value-mark" aria-hidden="true"></span><div><h3>Un único entorno de trabajo</h3><p>Vídeo, sesiones, evaluaciones y partidos comparten la misma base y el mismo contexto.</p></div></div>
+          <div class="h7-value"><span class="h7-value-mark" aria-hidden="true"></span><div><h3>Todo conectado</h3><p>El clip vuelve al partido, la sesión recupera el ejercicio y la evaluación mira la evolución.</p></div></div>
+          <div class="h7-value"><span class="h7-value-mark" aria-hidden="true"></span><div><h3>Gestión local de datos</h3><p>Tu biblioteca y los datos del club viven en tu equipo. La nube no es un requisito para trabajar.</p></div></div>
+          <div class="h7-value"><span class="h7-value-mark" aria-hidden="true"></span><div><h3>Sin internet obligatoria</h3><p>Puedes preparar, revisar y entrenar en el pabellón, en casa o de viaje.</p></div></div>
+          <div class="h7-value"><span class="h7-value-mark" aria-hidden="true"></span><div><h3>Supabase cuando lo necesitas</h3><p>Cuenta, club y sincronización opcional entre miembros.</p></div></div>
+          <div class="h7-value"><span class="h7-value-mark" aria-hidden="true"></span><div><h3>Especializado en balonmano</h3><p>Pista IHF, xG, Live Stats, mapas de tiro y una pizarra táctica pensada para el juego.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="h7-section" id="beta" aria-labelledby="beta-title">
+      <div class="h7-container">
+        <div class="h7-beta-panel" data-reveal>
+          <div class="h7-beta-copy">
+            <p class="h7-eyebrow">Acceso anticipado</p>
+            <h2 class="h7-title" id="beta-title">La beta,<br>por dentro<span class="h7-dot">.</span></h2>
+            <p class="h7-lede">Huddle7 está en acceso anticipado. La beta incluye la app de Windows, la cuenta web y Huddle7 Campo. Los planes y condiciones se anunciarán antes de salir de beta.</p>
+            <div class="h7-beta-actions">
+              <a class="h7-button h7-button-primary" href="descargar.html">Descargar para Windows</a>
+              <a class="h7-button h7-button-outline" href="entrar.html?modo=crear#cuenta-web">Crear cuenta</a>
+              <a class="h7-button h7-button-ghost" href="#contacto">Pedir acceso</a>
+            </div>
+            <p class="h7-beta-note">Acceso anticipado abierto · soporte directo en soporte@huddle7.app</p>
+          </div>
+          <ul class="h7-beta-list" aria-label="Qué incluye la beta">
+            <li><strong>App de Windows</strong><span class="is-ready">Disponible</span></li>
+            <li><strong>Cuenta web</strong><span>Misma cuenta que la app</span></li>
+            <li><strong>Huddle7 Campo</strong><span>PWA instalable · offline</span></li>
+            <li><strong>Módulos de trabajo</strong><span>Vídeo, sesiones, evaluaciones, partidos</span></li>
+            <li><strong>Soporte directo</strong><span>soporte@huddle7.app</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="h7-section h7-section--soft" id="preguntas" aria-labelledby="preguntas-title">
+      <div class="h7-container h7-faq-grid">
+        <div class="h7-faq-lead">
+          <p class="h7-eyebrow">Antes de empezar</p>
+          <h2 class="h7-title" id="preguntas-title">Preguntas<br>frecuentes<span class="h7-dot">.</span></h2>
+          <p class="h7-lede">Lo que suele preguntar el cuerpo técnico antes de probar Huddle7.</p>
+        </div>
+        <div class="h7-faq" data-reveal>
+          <details>
+            <summary>¿Funciona sin internet?</summary>
+            <p>Sí. Huddle7 está pensado para trabajar en local en el pabellón, en casa o en el autobús. La nube no es un requisito para usar la aplicación.</p>
+          </details>
+          <details>
+            <summary>¿Dónde se guardan mis datos?</summary>
+            <p>En tu ordenador, en la carpeta local de Huddle7. Si activas Supabase, podrás compartir y sincronizar el club.</p>
+          </details>
+          <details>
+            <summary>¿Necesito Supabase?</summary>
+            <p>No para empezar. Supabase es opcional y añade cuenta, club y sincronización entre miembros.</p>
+          </details>
+          <details>
+            <summary>¿En qué plataformas funciona?</summary>
+            <p>En Windows 10/11, con instalador y modo portable. La beta 0.23.0 ya está disponible en la página de descarga.</p>
+          </details>
+          <details>
+            <summary>¿El instalador está firmado?</summary>
+            <p>Todavía no. La beta 0.23.0 es una build sin certificado de firma, así que Windows puede mostrar un aviso de SmartScreen. Puedes comprobar su SHA-256 con los checksums de la release. Si has verificado el hash, elige «Más información» → «Ejecutar de todas formas».</p>
+          </details>
+          <details>
+            <summary>¿Cómo abro Huddle7 en el móvil?</summary>
+            <p>Huddle7 Campo es una PWA instalable. Abre la página de Campo desde el móvil, inicia sesión o prueba la demo y añádela a la pantalla de inicio. No requiere tienda de aplicaciones.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="h7-section h7-contact" id="contacto" aria-labelledby="contacto-title">
+      <div class="h7-container h7-contact-grid">
+        <div class="h7-contact-copy" data-reveal>
+          <p class="h7-eyebrow">Pedir acceso</p>
+          <h2 class="h7-title" id="contacto-title">Aquí empieza<br>tu próxima<br>jugada<span class="h7-dot">.</span></h2>
+          <p class="h7-lede">Si entrenas un equipo y quieres probar Huddle7 antes de la publicación, escríbenos. Te contamos cómo acceder a la beta y qué incluye.</p>
+          <a class="h7-contact-mail" href="mailto:soporte@huddle7.app">soporte@huddle7.app</a>
+          <p class="h7-contact-note">El formulario abre tu aplicación de correo. No guardamos sus datos en esta web.</p>
+        </div>
+        <form class="h7-contact-form" id="contact-form" action="mailto:soporte@huddle7.app" method="post" enctype="text/plain" data-reveal>
+          <div class="h7-form-row">
+            <label class="h7-field"><span>Nombre</span><input type="text" name="name" autocomplete="name" placeholder="Tu nombre" required></label>
+            <label class="h7-field"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="tu@club.com" required></label>
+          </div>
+          <label class="h7-field"><span>Club o equipo</span><input type="text" name="club" autocomplete="organization" placeholder="Nombre del club o equipo"></label>
+          <label class="h7-field"><span>Mensaje</span><textarea name="message" rows="4" placeholder="Cuéntanos cómo entrenas y qué te gustaría probar." required></textarea></label>
+          <label class="h7-check"><input type="checkbox" name="privacy" required><span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span></label>
+          <button class="h7-button h7-button-primary" type="submit">Quiero probar Huddle7</button>
+          <p class="h7-form-note form-note" role="status">Al enviar se abrirá tu aplicación de correo.</p>
+        </form>
+      </div>
     </section>
   </main>
 
-  <div class="final-strip">El final. Aquí empieza tu próxima jugada.</div>
-
-  <footer class="site-footer">
-    <div class="footer-top">
-      <a class="brand" href="#inicio" aria-label="Huddle7, inicio">
-        <span class="brand-mark">H7</span>
-        <span class="brand-word">Huddle7<small>balonmano</small></span>
-      </a>
-      <p>Gestión y análisis de balonmano para entrenadores y clubes.</p>
-      <a class="footer-mail" href="mailto:soporte@huddle7.app">soporte@huddle7.app</a>
+  <footer class="h7-footer">
+    <div class="h7-footer-inner">
+      <div class="h7-footer-brand">
+        <a class="h7-brand" href="#inicio" aria-label="Huddle7, inicio">
+          <span class="h7-brand-mark">H7</span>
+          <span class="h7-brand-word">Huddle7<small>balonmano</small></span>
+        </a>
+        <p>Gestión y análisis de balonmano para entrenadores y clubes.</p>
+        <a class="h7-footer-mail" href="mailto:soporte@huddle7.app">soporte@huddle7.app</a>
+        <span class="h7-footer-status"><i aria-hidden="true"></i>Beta abierta · Windows 10/11</span>
+      </div>
+      <div class="h7-footer-cols">
+        <div class="h7-footer-col">
+          <span>Producto</span>
+          <a href="#producto">Producto</a>
+          <a href="#objetivos">Objetivos</a>
+          <a href="#modulos">Módulos</a>
+          <a href="demo.html">Demo</a>
+        </div>
+        <div class="h7-footer-col">
+          <span>Recursos</span>
+          <a href="campo/">Campo</a>
+          <a href="seguridad.html">Seguridad</a>
+          <a href="novedades.html">Novedades</a>
+          <a href="#preguntas">Preguntas</a>
+        </div>
+        <div class="h7-footer-col">
+          <span>Cuenta</span>
+          <a href="descargar.html">Descargar</a>
+          <a href="entrar.html">Iniciar sesión</a>
+          <a href="entrar.html?modo=crear#cuenta-web">Crear cuenta</a>
+          <a href="#contacto">Pedir acceso</a>
+        </div>
+        <div class="h7-footer-col">
+          <span>Legal</span>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="terminos.html">Términos</a>
+          <a href="eliminar-cuenta.html">Eliminar cuenta</a>
+          <a href=".well-known/security.txt">Seguridad técnica</a>
+        </div>
+      </div>
     </div>
-    <div class="footer-columns">
-      <div>
-        <span class="footer-title">Producto</span>
-        <a href="#producto">Producto</a>
-        <a href="#objetivos">Objetivos</a>
-        <a href="#modulos">Módulos</a>
-      </div>
-      <div>
-        <span class="footer-title">Recursos</span>
-        <a href="#preguntas">Preguntas</a>
-        <a href="demo.html">Demo</a>
-      <a href="campo/">Campo</a>
-        <a href="seguridad.html">Seguridad</a>
-        <a href="novedades.html">Novedades</a>
-        <a href="#contacto">Acceso</a>
-        <a href="#metricas">Local-first</a>
-      </div>
-      <div>
-        <span class="footer-title">Legal</span>
-        <a href="privacidad.html">Privacidad</a>
-        <a href="terminos.html">Términos</a>
-        <a href="eliminar-cuenta.html">Eliminar cuenta</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
+    <div class="h7-footer-bottom">
       <span>Huddle7 · proyecto independiente</span>
       <span>Windows 10/11 · acceso anticipado</span>
     </div>

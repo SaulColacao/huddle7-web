@@ -23,30 +23,42 @@
   <meta name="twitter:image" content="https://saulcolacao.github.io/huddle7-web/assets/og-huddle7.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="sitio.css">
   <script src="interacciones.js" defer></script>
   <script src="cuenta-supabase.js" defer></script>
   <script src="cuenta.js" defer></script>
 </head>
-<body>
+<body class="h7-inner">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <header class="site-header" id="top">
-    <a class="brand" href="index.html" aria-label="Huddle7, inicio">
-      <span class="brand-mark">H7</span>
-      <span class="brand-word">Huddle7<small>balonmano</small></span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menú</button>
-    <nav class="site-nav" id="site-nav" aria-label="Principal">
-      <a href="index.html#producto">Producto</a>
-      <a href="demo.html">Demo</a>
-      <a href="campo/">Campo</a>
-      <a href="index.html#objetivos">Objetivos</a>
-      <a href="index.html#modulos">Módulos</a>
-      <a href="index.html#preguntas">Preguntas</a>
-      <a class="nav-mobile-cta" href="index.html#contacto">Pedir acceso</a>
-    </nav>
-    <a class="header-login" href="entrar.html" aria-current="page">Iniciar sesión</a>
-    <a class="header-cta" href="descargar.html">Descargar</a>
+  <header class="h7-header" id="top">
+    <div class="h7-header-inner">
+      <a class="h7-brand" href="index.html" aria-label="Huddle7, inicio">
+        <span class="h7-brand-mark">H7</span>
+        <span class="h7-brand-word">Huddle7<small>balonmano</small></span>
+      </a>
+      <button class="h7-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="h7-nav" id="site-nav" aria-label="Principal">
+        <a href="index.html#producto">Producto</a>
+        <a href="demo.html">Demo</a>
+        <a href="campo/">Campo</a>
+        <a href="index.html#objetivos">Objetivos</a>
+        <a href="index.html#modulos">Módulos</a>
+        <a href="index.html#preguntas">Preguntas</a>
+        <div class="h7-nav-mobile">
+          <a href="entrar.html" aria-current="page">Iniciar sesión</a>
+          <a href="index.html#contacto">Pedir acceso</a>
+          <a class="h7-nav-download" href="descargar.html">Descargar Huddle7</a>
+        </div>
+      </nav>
+      <div class="h7-header-actions">
+        <a class="h7-login" href="entrar.html" aria-current="page">Iniciar sesión</a>
+        <a class="h7-access" href="index.html#contacto">Pedir acceso</a>
+        <a class="h7-download" href="descargar.html">Descargar</a>
+      </div>
+    </div>
   </header>
 
   <main id="contenido">
@@ -183,42 +195,49 @@
     </section>
   </main>
 
-  <div class="final-strip">El final. Aquí empieza tu próxima jugada.</div>
-
-  <footer class="site-footer">
-    <div class="footer-top">
-      <a class="brand" href="index.html" aria-label="Huddle7, inicio">
-        <span class="brand-mark">H7</span>
-        <span class="brand-word">Huddle7<small>balonmano</small></span>
-      </a>
-      <p>Gestión y análisis de balonmano para entrenadores y clubes.</p>
-      <a class="footer-mail" href="mailto:soporte@huddle7.app">soporte@huddle7.app</a>
+  <footer class="h7-footer">
+    <div class="h7-footer-inner">
+      <div class="h7-footer-brand">
+        <a class="h7-brand" href="index.html" aria-label="Huddle7, inicio">
+          <span class="h7-brand-mark">H7</span>
+          <span class="h7-brand-word">Huddle7<small>balonmano</small></span>
+        </a>
+        <p>Gestión y análisis de balonmano para entrenadores y clubes.</p>
+        <a class="h7-footer-mail" href="mailto:soporte@huddle7.app">soporte@huddle7.app</a>
+        <span class="h7-footer-status"><i aria-hidden="true"></i>Beta abierta · Windows 10/11</span>
+      </div>
+      <div class="h7-footer-cols">
+        <div class="h7-footer-col">
+          <span>Producto</span>
+          <a href="index.html#producto">Producto</a>
+          <a href="index.html#objetivos">Objetivos</a>
+          <a href="index.html#modulos">Módulos</a>
+          <a href="demo.html">Demo</a>
+        </div>
+        <div class="h7-footer-col">
+          <span>Recursos</span>
+          <a href="campo/">Campo</a>
+          <a href="seguridad.html">Seguridad</a>
+          <a href="novedades.html">Novedades</a>
+          <a href="index.html#preguntas">Preguntas</a>
+        </div>
+        <div class="h7-footer-col">
+          <span>Cuenta</span>
+          <a href="descargar.html">Descargar</a>
+          <a href="entrar.html">Iniciar sesión</a>
+          <a href="entrar.html?modo=crear#cuenta-web">Crear cuenta</a>
+          <a href="index.html#contacto">Pedir acceso</a>
+        </div>
+        <div class="h7-footer-col">
+          <span>Legal</span>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="terminos.html">Términos</a>
+          <a href="eliminar-cuenta.html">Eliminar cuenta</a>
+          <a href=".well-known/security.txt">Seguridad técnica</a>
+        </div>
+      </div>
     </div>
-    <div class="footer-columns">
-      <div>
-        <span class="footer-title">Producto</span>
-        <a href="index.html#producto">Producto</a>
-        <a href="index.html#objetivos">Objetivos</a>
-        <a href="index.html#modulos">Módulos</a>
-      </div>
-      <div>
-        <span class="footer-title">Recursos</span>
-        <a href="index.html#preguntas">Preguntas</a>
-        <a href="demo.html">Demo</a>
-      <a href="campo/">Campo</a>
-        <a href="seguridad.html">Seguridad</a>
-        <a href="novedades.html">Novedades</a>
-        <a href="index.html#contacto">Acceso</a>
-        <a href="entrar.html">Iniciar sesión</a>
-      </div>
-      <div>
-        <span class="footer-title">Legal</span>
-        <a href="privacidad.html">Privacidad</a>
-        <a href="terminos.html">Términos</a>
-        <a href="eliminar-cuenta.html">Eliminar cuenta</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
+    <div class="h7-footer-bottom">
       <span>Huddle7 · proyecto independiente</span>
       <span>Windows 10/11 · acceso anticipado</span>
     </div>

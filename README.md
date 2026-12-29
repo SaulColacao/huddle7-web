@@ -11,49 +11,68 @@ GitHub Pages o Cloudflare Pages sin cambiar los enlaces.
 Desde la raíz del proyecto:
 
 ```powershell
-npm run website:preview
-```
-
-Abre `http://localhost:8080`. También se puede usar Python:
-
-```powershell
-cd website
 python -m http.server 8080
 ```
 
+Abre `http://localhost:8080`. También se puede usar el script de vista previa del
+proyecto principal (`npm run website:preview`), aunque esta web funciona sin build.
+
 ## Estructura
 
-La portada sigue una estructura comercial inspirada en btodigital.es, con contenido
-propio: hero centrado con luz,
-métricas, objetivos por pestañas, showcase del producto, CTA, módulos, preguntas
-frecuentes y contacto. La identidad, los textos y los recursos son propios de
-Huddle7.
+La portada sigue una dirección visual propia de Huddle7: fondo azul marino casi negro,
+acento naranja, superficies oscuras, tipografía técnica y capturas reales de la app.
+El hero, la demo interactiva, los módulos y Huddle7 Campo comparten sistema visual.
+Las páginas interiores conservan su contenido y sus formularios, pero usan la misma
+cabecera, el mismo pie y una capa oscura común.
 
-- `index.html`: landing principal.
-- `estilos.css`: sistema visual, responsive, secciones claras/oscuras y legales.
+- `index.html`: nueva landing principal. Hero con capturas reales, propuesta de valor,
+  objetivos por pestañas, módulos, demo interactiva, Huddle7 Campo, beta, FAQ y
+  contacto.
+- `sitio.css`: sistema visual nuevo (`.h7-*`), cabecera, pie, landing, animaciones y
+  tema oscuro de las páginas interiores. `estilos.css` se mantiene para las páginas
+  legales y el contenido heredado.
 - `producto.html`: página de producto con las secciones Analizar, Preparar, Decidir y
   Local-first; recibe los enlaces de detalle de cada objetivo.
-- `demo.html`: capturas reales de la app con datos de demostración; las imágenes
-  están en `assets/demo/`.
+- `demo.html`: capturas reales de la app con datos de demostración; incluye panel,
+  club, temporada, xG y Pizarra.
 - `seguridad.html`: controles, permisos y límites de la beta.
 - `novedades.html`: estado del producto, siguiente bloque y cosas en exploración.
 - `entrar.html`: cuenta web real. Permite crear cuenta, iniciar sesión, recuperar
   la contraseña, cerrar sesión, editar nombre/club y cambiar la contraseña. El botón
   de la cabecera lleva aquí.
-- `interacciones.js`: menú móvil, pestañas de objetivos, detalle al hacer clic en
-  cada fila y formulario de contacto.
+- `interacciones.js`: menú móvil, pestañas de objetivos, pestañas de demo, animaciones
+  de entrada, detalle al hacer clic en cada fila y formulario de contacto.
 - `cuenta.js`: lógica de la cuenta web (auth, perfil y contraseña).
 - `cuenta-supabase.js`: bundle local de Supabase Auth generado por
   `npm run website:account` a partir de `.env.local`. Solo usa la clave publicable;
   nunca la service role.
 - `privacidad.html`, `terminos.html`, `eliminar-cuenta.html`: documentos legales.
-- `assets/demo/`: capturas reales de panel, club, temporada y xG.
+- `assets/demo/`: capturas reales de panel, club, temporada, xG y Pizarra, con versión
+  WebP y fallback JPG.
+- `assets/campo/`: capturas reales de Huddle7 Campo, también en WebP y JPG.
+- `assets/og-huddle7.png`: imagen social generada con el nuevo hero.
 - `favicon.svg`: icono.
 - `robots.txt`, `sitemap.xml`: indexación.
 
 El formulario de contacto no tiene backend: prepara un correo a
 `soporte@huddle7.app` y abre el cliente de correo del visitante. Cuando haya host
 y backend, se puede sustituir por un formulario real.
+
+## Navegación y comportamiento
+
+La cabecera mantiene los destinos existentes:
+
+- Producto, Objetivos, Módulos y Preguntas: secciones de `index.html`.
+- Demo: `demo.html`.
+- Campo: `campo/`.
+- Pedir acceso: `index.html#contacto`.
+- Iniciar sesión: `entrar.html`.
+- Descargar: `descargar.html`.
+
+En móvil la navegación se abre como panel y se cierra al elegir un enlace, al pulsar
+fuera o con Escape. Las pestañas de objetivos y de demo usan `role="tab"` y
+`aria-selected`; la demo se puede recorrer con teclado. Las animaciones de entrada
+respetan `prefers-reduced-motion`.
 
 ## Cuenta web
 
@@ -111,10 +130,9 @@ La URL pública actual es `https://saulcolacao.github.io/huddle7-web/`. `sitemap
 ## Pendiente antes de publicar
 
 - Sustituir el formulario de contacto mailto por un formulario con backend.
-- Añadir el enlace real de descarga o Microsoft Store.
+- Valorar Microsoft Store como canal alternativo de descarga.
 - Revisar el titular legal y el correo de soporte.
 - Publicar y comprobar las URLs legales en el dominio definitivo.
-- Valorar capturas reales de la app para sustituir las maquetas visuales.
 - Configurar las Redirect URLs de Supabase para el dominio definitivo.
 - Valorar CAPTCHA y límites de registro antes de abrir la beta al público.
 
