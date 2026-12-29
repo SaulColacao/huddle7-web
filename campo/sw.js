@@ -1,4 +1,4 @@
-const CACHE = 'huddle7-campo-v5';
+const CACHE = 'huddle7-campo-v6';
 const ASSETS = [
   './',
   './index.html',

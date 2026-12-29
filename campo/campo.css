@@ -639,3 +639,9 @@ a, button, input, select { -webkit-tap-highlight-color: transparent; }
 
 .pending-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid rgba(255, 107, 28, 0.28); border-radius: 11px; background: rgba(255, 107, 28, 0.08); color: var(--muted); font-size: 0.72rem; line-height: 1.4; }
 .pending-banner .text-link { flex: none; font-size: 0.72rem; white-space: nowrap; }
+
+
+.session-search { width: 100%; min-height: 41px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(5, 15, 26, 0.78); color: var(--text); font: inherit; font-size: 0.8rem; }
+.session-search::placeholder { color: var(--muted-2); }
+.session-search:focus { border-color: var(--orange); outline: none; }
+.session-card[hidden] { display: none; }

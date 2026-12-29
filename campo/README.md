@@ -12,6 +12,7 @@ PWA móvil de Huddle7 para llevar el entrenamiento a la pista.
   - Guarda solo los cambios mediante la RPC `apply_session_changes`.
 - Caché local de los últimos datos del club y arranque offline.
 - Cola local de asistencia offline; se sincroniza al recuperar la red y se limpia al cerrar sesión.
+- Búsqueda instantánea de sesiones por título, equipo o lugar.
 - Instalación como app (manifest, service worker e iconos).
 - Sin fuentes externas, sin analítica y con CSP estricta.
 

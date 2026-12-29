@@ -54,6 +54,7 @@
     detailTab: 'plan',
     range: 'upcoming',
     teamFilter: '',
+    sessionQuery: '',
     saving: false,
     installPrompt: null,
     toastTimer: 0
@@ -61,6 +62,10 @@
 
   function esc(value) {
     return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+  }
+
+  function normalizeText(value) {
+    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   }
 
   function initials(name) {
@@ -550,6 +555,7 @@
     state.loading = false;
     state.ready = true;
     state.selectedSessionId = '';
+    state.sessionQuery = '';
     state.view = 'today';
     clearCachedClubData();
     safeRemove(STORAGE_DEMO);
@@ -577,6 +583,7 @@
     state.ready = true;
     state.view = 'today';
     state.selectedSessionId = '';
+    state.sessionQuery = '';
     state.lastSync = Date.now();
     safeSet(STORAGE_DEMO, '1');
     render();
@@ -981,13 +988,19 @@
   }
 
   function viewSessions() {
-    const filtered = sessionsForRange(state.range, state.teamFilter);
+    const query = normalizeText(state.sessionQuery);
+    const filtered = sessionsForRange(state.range, state.teamFilter).filter(session => {
+      if (!query) return true;
+      return normalizeText([session.title, session.session_type, teamName(session.team_id), session.location, session.session_date].join(' ')).includes(query);
+    });
     const ranges = [['upcoming', 'Próximas'], ['past', 'Pasadas'], ['all', 'Todas']];
     return `<section class="view">
       <div class="page-head"><div><p class="eyebrow">Planificación</p><h1 class="page-title">Sesiones <span>del club.</span></h1><p class="page-subtitle">${state.sessions.length} ${state.sessions.length === 1 ? 'sesión' : 'sesiones'} en total</p></div><div class="head-actions"></div></div>
+      <input class="session-search" type="search" placeholder="Buscar sesión, equipo o lugar" aria-label="Buscar sesiones" value="${esc(state.sessionQuery)}" data-input="session-query" autocomplete="off" />
       <div class="segmented" role="group" aria-label="Rango de sesiones">${ranges.map(([value, label]) => `<button class="${state.range === value ? 'is-active' : ''}" type="button" aria-pressed="${state.range === value}" data-action="range" data-range="${value}">${label}</button>`).join('')}</div>
       ${state.teams.length ? `<div class="select-row"><label>Equipo<select data-change="team-filter"><option value="">Todos los equipos</option>${state.teams.map(team => `<option value="${esc(team.local_id)}" ${state.teamFilter === team.local_id ? 'selected' : ''}>${esc(team.name)}</option>`).join('')}</select></label></div>` : ''}
-      ${filtered.length ? `<div class="session-stack">${filtered.map(sessionCard).join('')}</div>` : '<div class="empty-panel"><strong>No hay sesiones en este rango.</strong>Prueba con otro filtro o vuelve a Próximas.</div>'}
+      ${filtered.length ? `<div class="session-stack">${filtered.map(sessionCard).join('')}</div>` : `<div class="empty-panel"><strong>${query ? 'No hay sesiones que coincidan.' : 'No hay sesiones en este rango.'}</strong>${query ? 'Prueba con otras palabras o cambia el filtro.' : 'Prueba con otro filtro o vuelve a Próximas.'}</div>`}
+      <div class="empty-panel" data-session-search-empty hidden><strong>No hay sesiones que coincidan.</strong>Prueba con otras palabras o cambia el filtro.</div>
     </section>`;
   }
 
@@ -1255,10 +1268,33 @@
     }
   }
 
+  function applySessionSearch() {
+    const query = normalizeText(state.sessionQuery);
+    const cards = Array.from(app.querySelectorAll('.session-stack .session-card'));
+    let visible = 0;
+    for (const card of cards) {
+      const hide = Boolean(query) && !normalizeText(card.textContent).includes(query);
+      card.hidden = hide;
+      if (!hide) visible += 1;
+    }
+    const empty = app.querySelector('[data-session-search-empty]');
+    if (empty) empty.hidden = !query || visible > 0 || !cards.length;
+  }
+
+  function handleInput(event) {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+    if (target.matches('[data-input="session-query"]')) {
+      state.sessionQuery = target.value;
+      applySessionSearch();
+    }
+  }
+
   function bindEvents() {
     app.addEventListener('click', event => { void clickAction(event); });
     app.addEventListener('submit', handleSubmit);
     app.addEventListener('change', handleChange);
+    app.addEventListener('input', handleInput);
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && state.selectedSessionId) closeSession();
     });
