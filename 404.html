@@ -9,14 +9,95 @@
   <title>Página no encontrada · Huddle7</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="sitio.css">
+  <script src="interacciones.js" defer></script>
 </head>
-<body>
-  <main class="section legal">
-    <a class="brand" href="index.html" aria-label="Huddle7, inicio"><span class="brand-mark">H7</span><span class="brand-word">Huddle7<small>balonmano</small></span></a>
-    <span class="kicker">ERROR 404</span>
+<body class="h7-inner">
+  <a class="h7-skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="h7-header" id="top">
+    <div class="h7-header-inner">
+      <a class="h7-brand" href="index.html" aria-label="Huddle7, inicio">
+        <span class="h7-brand-mark">H7</span>
+        <span class="h7-brand-word">Huddle7<small>balonmano</small></span>
+      </a>
+      <button class="h7-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="h7-nav" id="site-nav" aria-label="Principal">
+        <a href="index.html#producto">Producto</a>
+        <a href="demo.html">Demo</a>
+        <a href="campo/">Campo</a>
+        <a href="index.html#objetivos">Objetivos</a>
+        <a href="index.html#modulos">Módulos</a>
+        <a href="index.html#preguntas">Preguntas</a>
+        <div class="h7-nav-mobile">
+          <a href="entrar.html">Iniciar sesión</a>
+          <a href="index.html#contacto">Pedir acceso</a>
+          <a class="h7-nav-download" href="descargar.html">Descargar Huddle7</a>
+        </div>
+      </nav>
+      <div class="h7-header-actions">
+        <a class="h7-login" href="entrar.html">Iniciar sesión</a>
+        <a class="h7-access" href="index.html#contacto">Pedir acceso</a>
+        <a class="h7-download" href="descargar.html">Descargar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section legal" id="contenido">
+        <span class="kicker">ERROR 404</span>
     <h1>Esta jugada no está en el libro.</h1>
     <p class="lead">La página que buscas no existe o ha cambiado de sitio. Vuelve al inicio para seguir preparando el próximo entrenamiento.</p>
     <p><a class="button button-primary" href="index.html">Volver al inicio</a> <a class="button button-outline-dark" href="descargar.html">Descargar Huddle7</a> <a class="button button-outline-dark" href="campo/">Abrir Campo</a></p>
   </main>
+
+  <footer class="h7-footer">
+    <div class="h7-footer-inner">
+      <div class="h7-footer-brand">
+        <a class="h7-brand" href="index.html" aria-label="Huddle7, inicio">
+          <span class="h7-brand-mark">H7</span>
+          <span class="h7-brand-word">Huddle7<small>balonmano</small></span>
+        </a>
+        <p>Gestión y análisis de balonmano para entrenadores y clubes.</p>
+        <a class="h7-footer-mail" href="mailto:soporte@huddle7.app">soporte@huddle7.app</a>
+        <span class="h7-footer-status"><i aria-hidden="true"></i>Beta abierta · Windows 10/11</span>
+      </div>
+      <div class="h7-footer-cols">
+        <div class="h7-footer-col">
+          <span>Producto</span>
+          <a href="index.html#producto">Producto</a>
+          <a href="index.html#objetivos">Objetivos</a>
+          <a href="index.html#modulos">Módulos</a>
+          <a href="demo.html">Demo</a>
+        </div>
+        <div class="h7-footer-col">
+          <span>Recursos</span>
+          <a href="campo/">Campo</a>
+          <a href="seguridad.html">Seguridad</a>
+          <a href="novedades.html">Novedades</a>
+          <a href="index.html#preguntas">Preguntas</a>
+        </div>
+        <div class="h7-footer-col">
+          <span>Cuenta</span>
+          <a href="descargar.html">Descargar</a>
+          <a href="entrar.html">Iniciar sesión</a>
+          <a href="entrar.html?modo=crear#cuenta-web">Crear cuenta</a>
+          <a href="index.html#contacto">Pedir acceso</a>
+        </div>
+        <div class="h7-footer-col">
+          <span>Legal</span>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="terminos.html">Términos</a>
+          <a href="eliminar-cuenta.html">Eliminar cuenta</a>
+          <a href=".well-known/security.txt">Seguridad técnica</a>
+        </div>
+      </div>
+    </div>
+    <div class="h7-footer-bottom">
+      <span>Huddle7 · proyecto independiente</span>
+      <span>Windows 10/11 · acceso anticipado</span>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1504,3 +1504,5 @@ body.h7-inner .web-form input[readonly] { background: #0a1726; color: var(--h7-m
 body.h7-inner .demo-shot figcaption strong,
 body.h7-inner .download-card h2,
 body.h7-inner .roadmap-column h3 { color: var(--h7-text); }
+
+body.h7-inner .legal a.button-primary { color: var(--orange-ink); }
