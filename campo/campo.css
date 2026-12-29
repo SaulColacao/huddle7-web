@@ -635,3 +635,7 @@ a, button, input, select { -webkit-tap-highlight-color: transparent; }
 .session-type.type-descanso { color: #b7c6d6; }
 .attachment-link { color: var(--court); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .setting-row .text-link { padding: 0; }
+
+
+.pending-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid rgba(255, 107, 28, 0.28); border-radius: 11px; background: rgba(255, 107, 28, 0.08); color: var(--muted); font-size: 0.72rem; line-height: 1.4; }
+.pending-banner .text-link { flex: none; font-size: 0.72rem; white-space: nowrap; }

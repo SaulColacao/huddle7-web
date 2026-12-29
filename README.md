@@ -96,6 +96,8 @@ en el sitio: la gestiona Supabase Auth.
 
 La URL pública actual es `https://saulcolacao.github.io/huddle7-web/`. `sitemap.xml`, `robots.txt`, `canonical`, `og:image` y el QR de Campo (`assets/qr-campo.png`) usan esa URL porque `huddle7.app` aún no resuelve en DNS. Cuando se conecte el dominio propio, actualizar esos valores y el archivo `website/CNAME` si se usa GitHub Pages con dominio personalizado.
 
+- Campo permite trabajar sin red y guardar la asistencia en una cola local que se sincroniza al volver la conexión.
+
 ## Huddle7 Campo
 
 `campo/` es una PWA móvil de campo con acceso mediante Supabase Auth, demo sin cuenta y caché offline.

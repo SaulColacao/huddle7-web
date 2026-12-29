@@ -10,6 +10,7 @@
   const STORAGE_ORG = 'huddle7-campo-org';
   const ACCOUNT_CACHE = 'huddle7-campo-account';
   const DATA_CACHE = 'huddle7-campo-cache-';
+  const PENDING_ATTENDANCE = 'huddle7-campo-pending-v1';
   const SERVICE_WORKER = './sw.js';
   const STAFF_ROLES = ['owner', 'admin', 'coach'];
   const ROLE_LABELS = { owner: 'Propietario/a', admin: 'Administrador/a', coach: 'Entrenador/a', analyst: 'Analista', viewer: 'Lector/a' };
@@ -88,7 +89,60 @@
       }
       keys.forEach(key => window.localStorage.removeItem(key));
       window.localStorage.removeItem(STORAGE_ORG);
+      window.localStorage.removeItem(PENDING_ATTENDANCE);
     } catch (_) { /* almacenamiento no disponible */ }
+  }
+
+  function readPendingQueue() {
+    try {
+      const parsed = JSON.parse(safeGet(PENDING_ATTENDANCE) || '{}');
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function writePendingQueue(queue) {
+    try {
+      const clean = {};
+      for (const [orgId, sessions] of Object.entries(queue || {})) {
+        if (sessions && typeof sessions === 'object' && Object.keys(sessions).length) clean[orgId] = sessions;
+      }
+      if (Object.keys(clean).length) safeSet(PENDING_ATTENDANCE, JSON.stringify(clean));
+      else safeRemove(PENDING_ATTENDANCE);
+    } catch (_) { /* almacenamiento no disponible */ }
+  }
+
+  function pendingForOrg(orgId = state.orgId) {
+    if (!orgId) return {};
+    const sessions = readPendingQueue()[orgId];
+    return sessions && typeof sessions === 'object' ? sessions : {};
+  }
+
+  function pendingSessionCount(orgId = state.orgId) {
+    return Object.keys(pendingForOrg(orgId)).length;
+  }
+
+  function clearPendingSession(orgId, sessionLocalId) {
+    const queue = readPendingQueue();
+    const sessions = queue[orgId];
+    if (!sessions || !sessions[sessionLocalId]) return;
+    delete sessions[sessionLocalId];
+    if (Object.keys(sessions).length) queue[orgId] = sessions;
+    else delete queue[orgId];
+    writePendingQueue(queue);
+  }
+
+  function applyPendingOverlay(orgId) {
+    const sessions = pendingForOrg(orgId);
+    for (const [sessionLocalId, entry] of Object.entries(sessions)) {
+      const desired = entry?.desired || {};
+      for (const [playerKey, status] of Object.entries(desired)) {
+        const key = attendanceKey(sessionLocalId, playerKey);
+        if (status) state.attendanceMap[key] = status;
+        else delete state.attendanceMap[key];
+      }
+    }
   }
 
   function todayIso() {
@@ -185,7 +239,7 @@
   }
 
   function canEditAttendance() {
-    return STAFF_ROLES.includes(state.role) && (state.demo || !state.offline);
+    return STAFF_ROLES.includes(state.role);
   }
 
   function showToast(message, error = false) {
@@ -239,7 +293,10 @@
         players: state.players,
         sessions: state.sessions,
         exercises: state.exercises,
-        attendance: state.attendance
+        attendance: Object.entries(state.attendanceMap).map(([key, status]) => {
+          const separator = key.indexOf('|');
+          return { session_local_id: key.slice(0, separator), player_key: key.slice(separator + 1), status };
+        }).filter(row => row.session_local_id && row.player_key)
       }));
     } catch (_) { /* caché local no disponible */ }
   }
@@ -281,6 +338,42 @@
     return rows;
   }
 
+  async function flushPendingAttendance(orgId = state.orgId) {
+    if (!client || !orgId || state.demo) return false;
+    const queue = readPendingQueue();
+    const sessions = queue[orgId];
+    if (!sessions || !Object.keys(sessions).length) return true;
+    const upserts = [];
+    const deletes = [];
+    for (const [sessionLocalId, entry] of Object.entries(sessions)) {
+      const base = entry?.base || {};
+      const desired = entry?.desired || {};
+      const keys = new Set([...Object.keys(base), ...Object.keys(desired)]);
+      for (const playerKey of keys) {
+        const before = base[playerKey] || null;
+        const after = desired[playerKey] || null;
+        if (before === after) continue;
+        if (after) upserts.push({ sessionLocalId, playerKey, status: after });
+        else deletes.push({ sessionLocalId, playerKey });
+      }
+    }
+    if (upserts.length || deletes.length) {
+      const { error } = await client.rpc('apply_session_changes', {
+        target_org: orgId,
+        session_upserts: [],
+        exercise_upserts: [],
+        attendance_upserts: upserts,
+        session_deletes: [],
+        exercise_deletes: [],
+        attendance_deletes: deletes
+      });
+      if (error) throw error;
+    }
+    delete queue[orgId];
+    writePendingQueue(queue);
+    return true;
+  }
+
   async function loadOrgData(orgId) {
     if (!client) throw new Error('No se pudo conectar con la cuenta.');
     state.loading = true;
@@ -296,6 +389,17 @@
         fetchAllRows('session_attendance', '*', query => query.eq('organization_id', orgId))
       ]);
       applyOrgData({ teams, players, sessions, exercises, attendance });
+      const pendingBefore = pendingSessionCount(orgId);
+      if (pendingBefore) {
+        applyPendingOverlay(orgId);
+        try {
+          await flushPendingAttendance(orgId);
+          state.attendanceBaseline = { ...state.attendanceMap };
+          showToast('Asistencia pendiente sincronizada.');
+        } catch (error) {
+          showToast('No se pudo sincronizar la asistencia pendiente: ' + (error?.message || 'inténtalo de nuevo'), true);
+        }
+      }
       state.offline = false;
       state.loading = false;
       writeDataCache(orgId);
@@ -521,6 +625,40 @@
     render();
   }
 
+  function queueOfflineAttendance(session, roster) {
+    const queue = readPendingQueue();
+    const sessions = queue[state.orgId] || {};
+    const desired = {};
+    for (const player of roster) {
+      desired[player.player_key] = state.attendanceMap[attendanceKey(session.local_id, player.player_key)] || null;
+    }
+    const existing = sessions[session.local_id];
+    const base = existing?.base ? { ...existing.base } : {};
+    if (!existing) {
+      for (const player of roster) {
+        base[player.player_key] = state.attendanceBaseline[attendanceKey(session.local_id, player.player_key)] || null;
+      }
+    }
+    const keys = new Set([...Object.keys(base), ...Object.keys(desired)]);
+    let changed = false;
+    for (const playerKey of keys) {
+      if ((base[playerKey] || null) !== (desired[playerKey] || null)) {
+        changed = true;
+        break;
+      }
+    }
+    if (changed) sessions[session.local_id] = { base, desired, savedAt: Date.now() };
+    else delete sessions[session.local_id];
+    if (Object.keys(sessions).length) queue[state.orgId] = sessions;
+    else delete queue[state.orgId];
+    writePendingQueue(queue);
+    state.attendanceBaseline = { ...state.attendanceMap };
+    state.saving = false;
+    writeDataCache(state.orgId);
+    render();
+    showToast(changed ? 'Asistencia guardada en este dispositivo. Se sincronizará al recuperar conexión.' : 'No hay cambios pendientes.');
+  }
+
   async function saveAttendance(session) {
     if (!session || state.saving || !canEditAttendance()) return;
     const roster = getRoster(session);
@@ -535,6 +673,10 @@
       else deletes.push({ sessionLocalId: session.local_id, playerKey: player.player_key });
     }
     if (!upserts.length && !deletes.length) return;
+    if (!state.demo && (state.offline || navigator.onLine === false)) {
+      queueOfflineAttendance(session, roster);
+      return;
+    }
     state.saving = true;
     render();
     try {
@@ -550,12 +692,17 @@
         });
         if (error) throw error;
       }
+      if (!state.demo) clearPendingSession(state.orgId, session.local_id);
       state.attendanceBaseline = { ...state.attendanceMap };
       state.saving = false;
       showToast('Asistencia guardada.');
       render();
     } catch (error) {
       state.saving = false;
+      if (!state.demo && navigator.onLine === false) {
+        queueOfflineAttendance(session, roster);
+        return;
+      }
       render();
       showToast(error?.message || 'No se pudo guardar la asistencia.', true);
     }
@@ -899,8 +1046,8 @@
     if (!roster.length) return '<div class="empty-panel"><strong>Sin jugadoras en la convocatoria.</strong>Añade la plantilla del equipo en Huddle7 para poder pasar lista.</div>';
     return `<div class="attendance-panel">
       <div class="att-stats">${stats.map(([key, label, value]) => `<div class="att-stat is-${key}"><b>${value}</b><span>${label}</span></div>`).join('')}</div>
-      ${state.offline ? '<p class="att-note">Sin conexión: puedes consultar la asistencia, pero no guardar cambios.</p>' : ''}
-      ${!canEdit && !state.offline ? '<p class="att-note">Tu rol es de solo lectura. Solo entrenadores, administradores y propietarios pueden modificar la asistencia.</p>' : ''}
+      ${state.offline ? '<p class="att-note">Sin conexión: los cambios se guardan en este dispositivo y se sincronizarán al volver la red.</p>' : ''}
+      ${!canEdit ? '<p class="att-note">Tu rol es de solo lectura. Solo entrenadores, administradores y propietarios pueden modificar la asistencia.</p>' : ''}
       <div class="roster">${roster.map(player => {
         const status = state.attendanceMap[attendanceKey(session.local_id, player.player_key)];
         return `<div class="player-row">
@@ -908,7 +1055,7 @@
           <div class="status-row">${Object.entries(STATUS_LABELS).map(([value, label]) => `<button class="status-chip ${STATUS_CLASSES[value]} ${status === value ? 'is-active' : ''}" type="button" data-action="attendance-status" data-player="${esc(player.player_key)}" data-status="${value}" aria-pressed="${status === value}" ${canEdit ? '' : 'disabled'}>${label}</button>`).join('')}</div>
         </div>`;
       }).join('')}</div>
-      ${canEdit && dirty > 0 ? `<div class="savebar"><span>${dirty} ${dirty === 1 ? 'cambio' : 'cambios'} sin guardar</span><button class="cta" type="button" data-action="save-attendance" ${state.saving ? 'disabled' : ''}>${state.saving ? 'Guardando…' : 'Guardar asistencia'}</button></div>` : ''}
+      ${canEdit && dirty > 0 ? `<div class="savebar"><span>${dirty} ${dirty === 1 ? 'cambio' : 'cambios'} sin guardar</span><button class="cta" type="button" data-action="save-attendance" ${state.saving ? 'disabled' : ''}>${state.saving ? 'Guardando…' : state.offline ? 'Guardar en dispositivo' : 'Guardar asistencia'}</button></div>` : ''}
     </div>`;
   }
 
@@ -957,7 +1104,9 @@
   }
 
   function renderShell() {
-    return `<div class="campo-shell">${topbar()}<main class="campo-main">${state.offline && !state.demo ? '<div class="offline-banner">Estás viendo los últimos datos guardados. Revisa tu conexión para sincronizar la asistencia.</div>' : ''}${renderMain()}</main>${nav()}</div>`;
+    const pending = !state.demo ? pendingSessionCount(state.orgId) : 0;
+    const pendingLabel = pending === 1 ? '1 sesión pendiente' : `${pending} sesiones pendientes`;
+    return `<div class="campo-shell">${topbar()}<main class="campo-main">${state.offline && !state.demo ? `<div class="offline-banner">${pending ? `Sin conexión. ${pendingLabel} de asistencia por sincronizar.` : 'Estás viendo los últimos datos guardados. Revisa tu conexión para sincronizar la asistencia.'}</div>` : ''}${pending && !state.offline ? `<div class="pending-banner"><span>${pendingLabel} de asistencia.</span><button class="text-link" type="button" data-action="sync-pending">Sincronizar</button></div>` : ''}${renderMain()}</main>${nav()}</div>`;
   }
 
   function renderMain() {
@@ -1060,6 +1209,14 @@
       if (session) void saveAttendance(session);
       return;
     }
+    if (action === 'sync-pending') {
+      if (navigator.onLine === false) {
+        showToast('Necesitas conexión para sincronizar.', true);
+        return;
+      }
+      void refreshData();
+      return;
+    }
     if (action === 'signout') {
       void signOut();
       return;
@@ -1134,6 +1291,7 @@
       if (!state.demo && state.offline) {
         state.offline = false;
         render();
+        if (state.user) void refreshData();
       }
     });
   }
