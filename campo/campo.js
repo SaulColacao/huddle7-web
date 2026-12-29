@@ -956,10 +956,10 @@
     </button>`;
   }
 
-  function sessionCard(session) {
+  function sessionCard(session, hidden = false) {
     const parts = dateParts(session.session_date);
     const team = teamName(session.team_id);
-    return `<button class="session-card" type="button" data-action="open-session" data-id="${esc(session.local_id)}">
+    return `<button class="session-card" type="button" data-action="open-session" data-id="${esc(session.local_id)}" ${hidden ? 'hidden' : ''}>
       <span class="session-date"><b>${esc(parts.day)}</b><small>${esc(parts.month)}</small></span>
       <span class="session-card-main"><span class="session-type type-${esc(session.type || 'entrenamiento')}">${esc(sessionTypeLabel(session.type))}</span><strong>${esc(session.title || 'Sesión sin título')}</strong><small>${esc(formatShortDate(session.session_date))} · ${esc(session.start_time || '—')}${team ? ` · ${esc(team)}` : ''}</small></span>
       <span class="session-chevron" aria-hidden="true"></span>
@@ -981,26 +981,25 @@
       ${nextCard()}
       <section class="section">
         <div class="section-head"><h2>Hoy</h2><span>${todaySessions.length} ${todaySessions.length === 1 ? 'sesión' : 'sesiones'}</span></div>
-        <div class="session-stack">${todaySessions.length ? todaySessions.map(sessionCard).join('') : '<div class="empty-panel">Hoy no hay sesiones planificadas.</div>'}</div>
+        <div class="session-stack">${todaySessions.length ? todaySessions.map(session => sessionCard(session)).join('') : '<div class="empty-panel">Hoy no hay sesiones planificadas.</div>'}</div>
       </section>
-      ${rest.length ? `<section class="section"><div class="section-head"><h2>Lo que viene</h2><span>${rest.length} próximas</span></div><div class="session-stack">${rest.map(sessionCard).join('')}</div></section>` : ''}
+      ${rest.length ? `<section class="section"><div class="section-head"><h2>Lo que viene</h2><span>${rest.length} próximas</span></div><div class="session-stack">${rest.map(session => sessionCard(session)).join('')}</div></section>` : ''}
     </section>`;
   }
 
   function viewSessions() {
     const query = normalizeText(state.sessionQuery);
-    const filtered = sessionsForRange(state.range, state.teamFilter).filter(session => {
-      if (!query) return true;
-      return normalizeText([session.title, session.session_type, teamName(session.team_id), session.location, session.session_date].join(' ')).includes(query);
-    });
+    const matchesQuery = session => !query || normalizeText([session.title, session.session_type, teamName(session.team_id), session.location, session.session_date].join(' ')).includes(query);
+    const all = sessionsForRange(state.range, state.teamFilter);
+    const visible = all.filter(matchesQuery);
     const ranges = [['upcoming', 'Próximas'], ['past', 'Pasadas'], ['all', 'Todas']];
     return `<section class="view">
       <div class="page-head"><div><p class="eyebrow">Planificación</p><h1 class="page-title">Sesiones <span>del club.</span></h1><p class="page-subtitle">${state.sessions.length} ${state.sessions.length === 1 ? 'sesión' : 'sesiones'} en total</p></div><div class="head-actions"></div></div>
       <input class="session-search" type="search" placeholder="Buscar sesión, equipo o lugar" aria-label="Buscar sesiones" value="${esc(state.sessionQuery)}" data-input="session-query" autocomplete="off" />
       <div class="segmented" role="group" aria-label="Rango de sesiones">${ranges.map(([value, label]) => `<button class="${state.range === value ? 'is-active' : ''}" type="button" aria-pressed="${state.range === value}" data-action="range" data-range="${value}">${label}</button>`).join('')}</div>
       ${state.teams.length ? `<div class="select-row"><label>Equipo<select data-change="team-filter"><option value="">Todos los equipos</option>${state.teams.map(team => `<option value="${esc(team.local_id)}" ${state.teamFilter === team.local_id ? 'selected' : ''}>${esc(team.name)}</option>`).join('')}</select></label></div>` : ''}
-      ${filtered.length ? `<div class="session-stack">${filtered.map(sessionCard).join('')}</div>` : `<div class="empty-panel"><strong>${query ? 'No hay sesiones que coincidan.' : 'No hay sesiones en este rango.'}</strong>${query ? 'Prueba con otras palabras o cambia el filtro.' : 'Prueba con otro filtro o vuelve a Próximas.'}</div>`}
-      <div class="empty-panel" data-session-search-empty hidden><strong>No hay sesiones que coincidan.</strong>Prueba con otras palabras o cambia el filtro.</div>
+      ${all.length ? `<div class="session-stack">${all.map(session => sessionCard(session, !matchesQuery(session))).join('')}</div>` : `<div class="empty-panel"><strong>${query ? 'No hay sesiones que coincidan.' : 'No hay sesiones en este rango.'}</strong>${query ? 'Prueba con otras palabras o cambia el filtro.' : 'Prueba con otro filtro o vuelve a Próximas.'}</div>`}
+      <div class="empty-panel" data-session-search-empty ${all.length && visible.length === 0 ? '' : 'hidden'}><strong>No hay sesiones que coincidan.</strong>Prueba con otras palabras o cambia el filtro.</div>
     </section>`;
   }
 
