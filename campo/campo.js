@@ -1218,6 +1218,7 @@
       return;
     }
     if (action === 'signout') {
+      if (pendingSessionCount(state.orgId) && !window.confirm('Tienes cambios de asistencia pendientes de sincronizar. Si cierras sesión se perderán en este dispositivo. ¿Continuar?')) return;
       void signOut();
       return;
     }
