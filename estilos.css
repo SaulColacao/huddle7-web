@@ -788,3 +788,38 @@ section[id] { scroll-margin-top: 82px; }
   .campo-promo-ring { width: 300px; height: 300px; }
   .campo-pwa-badge { bottom: 5px; }
 }
+
+
+/* Descarga de Huddle7 */
+.download-hero { min-height: auto; padding-bottom: 70px; }
+.download-section { padding-top: 70px; }
+.download-intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 6vw, 80px); align-items: end; }
+.download-intro h2 { margin: 0; }
+.download-intro > p { margin: 0; color: var(--muted-dark); line-height: 1.7; }
+.download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.download-card { padding: 25px; border: 1px solid var(--line-light); border-radius: 18px; background: var(--card); box-shadow: 0 18px 45px rgba(16, 24, 32, .08); display: flex; flex-direction: column; align-items: flex-start; }
+.download-card h2 { margin: 12px 0 8px; }
+.download-card p { color: var(--muted-dark); line-height: 1.6; }
+.download-card .access-step { margin-bottom: 2px; }
+.download-file { margin: 10px 0 20px; color: var(--dark) !important; font-family: var(--display); font-weight: 700; }
+.download-warning { margin-top: 18px; padding: 18px 20px; border: 1px solid rgba(255, 107, 28, .28); border-radius: 14px; background: rgba(255, 107, 28, .055); }
+.download-warning strong { font-family: var(--display); }
+.download-warning p { margin: 5px 0 0; color: var(--muted-dark); line-height: 1.6; }
+.download-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 38px; }
+.download-columns h3 { margin: 0 0 10px; font-family: var(--display); font-size: 1.05rem; }
+.download-columns p, .download-columns li { color: var(--muted-dark); font-size: .88rem; line-height: 1.65; }
+.download-columns ul { margin: 0; padding-left: 18px; }
+.download-columns li + li { margin-top: 5px; }
+.download-columns a { color: var(--orange); font-weight: 700; }
+.download-foot { margin: 30px 0 0; color: var(--muted-dark); font-size: .82rem; }
+.download-foot a { color: var(--orange); font-weight: 700; }
+@media (max-width: 900px) {
+  .download-intro { grid-template-columns: 1fr; align-items: start; }
+  .download-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .download-grid { grid-template-columns: 1fr; }
+  .download-card .button { width: 100%; }
+  .download-hero .hero-actions { align-items: stretch; }
+  .download-hero .hero-actions .button { width: 100%; }
+}

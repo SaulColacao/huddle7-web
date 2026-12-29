@@ -81,6 +81,13 @@ directamente; antes de abrir el registro al público conviene valorar activar la
 confirmación de email y CAPTCHA. La autenticación de la web no guarda la contraseña
 en el sitio: la gestiona Supabase Auth.
 
+## Descarga
+
+- Página: `descargar.html`.
+- Release 0.12.0: https://github.com/SaulColacao/huddle7-web/releases/tag/v0.12.0
+- Instalador y portable para Windows 10/11 x64; build beta sin firmar.
+- Los enlaces descargan directamente los assets de la release pública.
+
 ## Huddle7 Campo
 
 `campo/` es una PWA móvil de campo con acceso mediante Supabase Auth, demo sin cuenta y caché offline.
